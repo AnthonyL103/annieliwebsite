@@ -1,4 +1,4 @@
-import { links } from './profile'
+import { fitnessFirstWeek, links } from './profile'
 import { photos } from './photos'
 import type { LifeItem } from './types'
 
@@ -20,11 +20,7 @@ export const life: readonly LifeItem[] = [
     text: 'Weight lifting became a true passion last year. When school got hard, the gym gave me a reason to keep showing up, and my confidence grew from staying committed to a goal. It built discipline, a growth mindset, and patience for delayed rewards. When people started asking about my routines, I launched @annieliifts on TikTok to share my workouts, nutrition tips, and how I make healthy habits fit into college life.',
     image: photos.gym,
     imageAlt: 'A bright gym floor with rows of cardio machines',
-    firstWeekStats: [
-      { value: '600', label: 'Followers' },
-      { value: '6,000', label: 'Likes' },
-      { value: '60,000', label: 'Views' },
-    ],
+    firstWeekStats: fitnessFirstWeek,
     link: links.fitnessTikTok,
     accent: 'navy',
   },

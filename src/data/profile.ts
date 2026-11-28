@@ -62,18 +62,33 @@ export const nav = [
 
 export const navIds = nav.map((n) => n.id)
 
-export type StatItem = {
-  readonly value: number
-  readonly suffix?: string
-  readonly label: string
-  readonly sub: string
+export const fitnessFirstWeek = [
+  { value: '600', label: 'Followers' },
+  { value: '6,000', label: 'Likes' },
+  { value: '60,000', label: 'Views' },
+] as const
+
+type IntroHighlight = {
+  readonly title: string
+  readonly detail: string
+  readonly metrics?: readonly { readonly value: string; readonly label: string }[]
 }
 
-export const stats: readonly StatItem[] = [
-  { value: 60, label: 'Hospital volunteer hours', sub: 'Emergency Department, Cottage Hospital' },
-  { value: 50, suffix: '+', label: 'Volunteers at launch', sub: 'First Project CARE interest meeting' },
-  { value: 600, label: 'Followers grown', sub: 'Project CARE Instagram' },
-  { value: 2, label: 'Product pitches', sub: 'Tebra and Wirecutter concepts' },
+export const stats: readonly IntroHighlight[] = [
+  { title: '@annieliifts', detail: 'First week on TikTok', metrics: fitnessFirstWeek },
+  {
+    title: 'Personal Social Media',
+    detail: 'Followers',
+    metrics: [
+      { value: '8K', label: 'TikTok' },
+      { value: '6K', label: 'Instagram' },
+    ],
+  },
+  { title: 'Independent Product Pitches', detail: 'Product concepts for Tebra and Wirecutter' },
+  {
+    title: 'Social Media & Organization Director',
+    detail: 'Business Manager · Coastal Well Woman and Project CARE',
+  },
 ]
 
 /** Coursework and core skills, hung up as bunting. */
