@@ -1,38 +1,30 @@
 @import "tailwindcss";
 
-/*
- * A beach day notebook, in UC Santa Barbara colors.
- *  navy  #003660 and gold #febc11 are the school colors
- *  sea   the Pacific, from the campus coastline photos
- *  coral and sand come from Santa Barbara sunsets and beaches
- *  palm  the palm trees in her banner photo
- */
 @theme {
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-hand: 'Caveat', 'Segoe Print', cursive;
-  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --font-display: ui-sans-serif, system-ui, sans-serif;
+  --font-hand: ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #0b2540;
-  --color-muted: #4b6075;
-  --color-paper: #fffdf6;
-  --color-sand: #fbeecb;
-  --color-sand-deep: #e9cf94;
-
-  --color-navy: #003660;
-  --color-navy-soft: #e3ebf3;
-  --color-gold: #febc11;
-  --color-gold-soft: #fff1b8;
-  --color-gold-deep: #7d5600;
-  --color-sea: #047a9c;
-  --color-sea-mid: #6ccad6;
-  --color-sea-soft: #d9f2f7;
-  --color-sea-deep: #036683;
-  --color-coral: #d9472f;
-  --color-coral-soft: #ffe5dc;
-  --color-coral-deep: #ad3623;
-  --color-palm: #3f7d58;
-  --color-palm-soft: #e0f1e4;
-  --color-palm-deep: #2f6045;
+  --color-ink: #18243b;
+  --color-muted: #495b76;
+  --color-paper: #f8faff;
+  --color-sand: #edf2fc;
+  --color-sand-deep: #cdd9ed;
+  --color-navy: #142548;
+  --color-navy-soft: #e6ecfb;
+  --color-gold: #becaff;
+  --color-gold-soft: #edf0ff;
+  --color-gold-deep: #41499d;
+  --color-sea: #08769b;
+  --color-sea-mid: #71c7ee;
+  --color-sea-soft: #e7f6ff;
+  --color-sea-deep: #07587b;
+  --color-coral: #6466d8;
+  --color-coral-soft: #eeedff;
+  --color-coral-deep: #4c46a6;
+  --color-palm: #108482;
+  --color-palm-soft: #e3f6f5;
+  --color-palm-deep: #126460;
 
   --animate-sway: sway 4.5s ease-in-out infinite;
   --animate-rays: rays 90s linear infinite;
@@ -74,15 +66,42 @@ body {
   overflow-x: hidden;
 }
 
-.intro-hero,
-.intro-stats {
-  font-family: ui-sans-serif, system-ui, sans-serif;
-}
-
 .intro-hero {
   background:
-    radial-gradient(ellipse at 78% 22%, #283965 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 18%, #3855a378, transparent 52%),
+    radial-gradient(ellipse at 12% 100%, #00698450, transparent 46%),
+    linear-gradient(#839cff18 1px, transparent 1px),
+    linear-gradient(90deg, #839cff18 1px, transparent 1px),
     linear-gradient(145deg, #111b34, #020617);
+  background-size: auto, auto, 48px 48px, 48px 48px, auto;
+}
+
+.intro-portrait {
+  background: linear-gradient(135deg, #8bdffa, #8a8eea 48%, #253b63);
+}
+
+.portfolio-section {
+  border-top: 1px solid #cdd9ed;
+  background:
+    radial-gradient(ellipse at 92% 0%, #e6eaff, transparent 42%),
+    #f8faff;
+}
+
+.portfolio-section-tinted {
+  background:
+    radial-gradient(ellipse at 1% 0%, #dff4ff, transparent 48%),
+    linear-gradient(125deg, #f0f5ff, #f4f1ff);
+}
+
+.portfolio-card {
+  border: 1px solid #c9d5ec;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #ffffff, #f8faff);
+  box-shadow: 0 12px 32px #182b5a0f;
+}
+
+@media (min-width: 48rem) {
+  section[id] { scroll-margin-top: 3.5rem; }
 }
 
 /* Lenis smooth scroll hooks */

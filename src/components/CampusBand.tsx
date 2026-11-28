@@ -1,10 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { photos } from '../data/photos'
 import { useInView } from '../hooks/useInView'
-import { sectionColors } from '../lib/accents'
 import { Reveal } from './Reveal'
-import { TornEdge } from './TornEdge'
-import { Write } from './Write'
 
 const PARALLAX_SPEED = 0.16
 
@@ -58,14 +55,11 @@ export function CampusBand() {
           <div className="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/10 to-transparent" />
         </div>
       </div>
-      <TornEdge fill={sectionColors.paper} mode="cut" seed={5} />
+
       <Reveal delay={600} className="absolute inset-x-0 bottom-20 text-center sm:bottom-24">
-        <p className="font-hand text-6xl font-bold text-white drop-shadow-[0_3px_0_rgba(0,54,96,0.6)] sm:text-8xl">
-          <Write pencil duration={1300}>
-            My lovely campus
-          </Write>
+        <p className="font-hand px-5 text-4xl font-bold tracking-tight text-white drop-shadow-[0_3px_0_rgba(0,54,96,0.6)] sm:text-7xl">
+          UC Santa Barbara
         </p>
-        <p className="mt-1 text-xs font-extrabold uppercase tracking-[0.3em] text-gold">UC Santa Barbara</p>
       </Reveal>
     </section>
   )
