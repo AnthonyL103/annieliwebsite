@@ -47,6 +47,19 @@ export function Life() {
                     <span className={`rounded-sm px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-widest ${a.chip}`}>{l.tag}</span>
                     <h3 className="font-hand mt-2 text-[1.9rem] font-bold leading-[1.05] text-navy">{l.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink">{l.text}</p>
+                    {l.firstWeekStats && (
+                      <div className="mt-4 rounded-md bg-navy-soft px-3 py-3">
+                        <p className="text-sm font-bold text-navy">First week on TikTok</p>
+                        <dl className="mt-2 grid grid-cols-3 gap-2">
+                          {l.firstWeekStats.map(({ label, value }) => (
+                            <div key={label} className="flex flex-col-reverse">
+                              <dt className="text-xs font-semibold text-ink">{label}</dt>
+                              <dd className="font-hand text-2xl font-bold leading-none text-navy">{value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                    )}
                     {l.link && (
                       <div className="mt-4">
                         <LinkPill link={l.link} accent={l.accent} />

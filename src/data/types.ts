@@ -55,6 +55,7 @@ export type LifeItem = {
   readonly image?: string
   readonly imageAlt?: string
   readonly imagePos?: string
+  readonly firstWeekStats?: readonly { readonly value: string; readonly label: string }[]
   readonly link?: LinkRef
   readonly accent: Accent
 }

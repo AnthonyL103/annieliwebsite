@@ -28,6 +28,7 @@ export const links = {
   coastalWellWoman: { label: 'Coastal Well Woman website', href: 'https://coastalwellwoman.com/' },
   careSite: { label: 'Project CARE website', href: 'https://www.thecareinitiative.org/' },
   careInstagram: { label: 'Project CARE Instagram', href: 'https://www.instagram.com/projectcare_ucsb/' },
+  fitnessTikTok: { label: '@annieliifts on TikTok', href: 'https://www.tiktok.com/@annieliifts' },
   foodInstagram: { label: 'My food Instagram', href: 'https://www.instagram.com/biggie.li1/' },
   kin: { label: 'Kids In Nutrition UCSB', href: 'https://www.kidsinnutrition.org/ucsb' },
   artPortfolio: {
