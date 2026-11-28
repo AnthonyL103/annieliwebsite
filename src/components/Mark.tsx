@@ -2,10 +2,10 @@ import type { CSSProperties, ReactNode } from 'react'
 import { useInView } from '../hooks/useInView'
 
 const colors = {
-  gold: 'rgba(254, 188, 17, 0.62)',
-  sea: 'rgba(108, 202, 214, 0.7)',
-  coral: 'rgba(255, 140, 120, 0.55)',
-  palm: 'rgba(130, 200, 150, 0.6)',
+  gold: 'rgba(147, 160, 255, 0.38)',
+  sea: 'rgba(99, 198, 245, 0.37)',
+  coral: 'rgba(165, 147, 245, 0.36)',
+  palm: 'rgba(97, 213, 204, 0.35)',
 } as const
 
 type Props = { children: ReactNode; color?: keyof typeof colors; delay?: number }
