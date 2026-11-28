@@ -74,6 +74,6 @@ export const life: readonly LifeItem[] = [
 ]
 
 export const moments = [
-  { src: photos.nyc, alt: 'A New York City skyline at dusk', caption: 'New York City, this past summer', rot: -3 },
-  { src: photos.backyardSunset, alt: 'A bright orange sunset over the ocean', caption: 'The nightly view from my backyard', rot: 2.5 },
+  { src: photos.nyc, alt: 'A New York City skyline at dusk', caption: 'Summer in NYC', rot: -3 },
+  { src: photos.backyardSunset, alt: 'A bright orange sunset over the ocean', caption: 'Sunset from my backyard', rot: 2.5 },
 ] as const

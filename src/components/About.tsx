@@ -70,7 +70,7 @@ export function About() {
             <Polaroid
               src={photos.ucsbAerial}
               alt="Aerial view of the UC Santa Barbara campus at sunset"
-              caption="Home base: UC Santa Barbara"
+              caption="UCSB from above"
               rotate={2}
               ratio="aspect-[4/4.6]"
               pos="38% 50%"
