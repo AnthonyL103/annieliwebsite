@@ -95,12 +95,12 @@ export const pitches: readonly Pitch[] = [
       {
         src: photos.creatorComparison,
         alt: 'Sample comparison of Bose QuietComfort and AirPods Max for lifting',
-        caption: 'A sample review from my own time as a weight lifter.',
+        caption: 'My take on Bose vs. AirPods Max for lifting.',
       },
       {
         src: photos.creatorFavorites,
         alt: 'Product Favorites page listing creator recommended products with shopping links',
-        caption: 'Product Favorites: every pick, one tap from a bio.',
+        caption: 'A creator’s favorite products in one place.',
       },
     ],
     chip: 'Inspired by my own gym routine',

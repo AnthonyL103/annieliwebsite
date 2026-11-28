@@ -74,6 +74,17 @@ body {
   overflow-x: hidden;
 }
 
+.intro-hero,
+.intro-stats {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.intro-hero {
+  background:
+    radial-gradient(ellipse at 78% 22%, #283965 0%, transparent 55%),
+    linear-gradient(145deg, #111b34, #020617);
+}
+
 /* Lenis smooth scroll hooks */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
