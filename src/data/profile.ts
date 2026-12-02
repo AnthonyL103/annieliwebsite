@@ -19,7 +19,7 @@ export const links = {
   linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/annieli0183' },
   resume: {
     label: 'Resume',
-    href: 'https://docs.google.com/document/d/1-xZmlVTXY5o1N7-YfOpEktluKO4JJFL0xzRkR3awVW0/edit?usp=drive_link',
+    href: 'https://docs.google.com/document/d/1DlvGYSB4KGO0ugDXWxNuGIeI2b5fWLSBtwvTcgAl5Dw/edit?usp=sharing',
   },
   coverLetter: {
     label: 'Cover letter',

@@ -81,23 +81,23 @@ body {
 }
 
 .portfolio-section {
-  border-top: 1px solid #cdd9ed;
+  border-top: 1px solid #a5b8e8;
   background:
-    radial-gradient(ellipse at 92% 0%, #e6eaff, transparent 42%),
-    #f8faff;
+    radial-gradient(ellipse at 90% 0%, #adadf1 0%, transparent 58%),
+    linear-gradient(135deg, #c6def9, #cdd1f7 68%, #b7d8ee);
 }
 
 .portfolio-section-tinted {
   background:
-    radial-gradient(ellipse at 1% 0%, #dff4ff, transparent 48%),
-    linear-gradient(125deg, #f0f5ff, #f4f1ff);
+    radial-gradient(ellipse at 8% 0%, #92d9e7 0%, transparent 60%),
+    linear-gradient(125deg, #b5dfed, #b6ccf1 62%, #c6b9ed);
 }
 
 .portfolio-card {
-  border: 1px solid #c9d5ec;
+  border: 1px solid #849ac75c;
   border-radius: 1rem;
-  background: linear-gradient(145deg, #ffffff, #f8faff);
-  box-shadow: 0 12px 32px #182b5a0f;
+  background: linear-gradient(145deg, #e3ecfc, #dce0fa);
+  box-shadow: 0 12px 32px #182b5a1a;
 }
 
 @media (min-width: 48rem) {
