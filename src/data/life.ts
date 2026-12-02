@@ -6,7 +6,7 @@ export const life: readonly LifeItem[] = [
   {
     id: 'animals',
     tag: 'Animals',
-    title: 'The biggest animal lover ever',
+    title: 'My pets',
     text: 'I have two cats, three freshwater fish tanks, and one saltwater tank at home. Pictured is my son, Leo. They say cats bond to one person in each family, and I can say with total confidence that his person is me. Fun fact: a spiny flower praying mantis lives in a terrarium in my room at school. During covid I kept many species of mantids and wrote research papers on them.',
     image: photos.annieLeo,
     imageAlt: 'Annie holding her fluffy cat Leo in front of a stone fireplace',
@@ -27,7 +27,7 @@ export const life: readonly LifeItem[] = [
   {
     id: 'cook',
     tag: 'Food',
-    title: 'I love to cook',
+    title: 'What I’m cooking',
     text: 'To fuel my workouts I eat a protein rich diet built on whole foods, and that curiosity turned into a passion for nutrition education. Friends and family started asking about my meals, so I began posting recipe ideas on my food account. It makes me happy that my cooking inspires people to think about their health.',
     image: photos.food,
     imageAlt: 'A grid of home cooked meals including poke bowls, steak and pasta',
@@ -37,7 +37,7 @@ export const life: readonly LifeItem[] = [
   {
     id: 'friends',
     tag: 'Friends',
-    title: 'I love my friends',
+    title: 'Around Santa Barbara with friends',
     text: 'In my free time you will catch me exploring the beaches and towns around Santa Barbara with my best friends. A big part of my confidence is that I always show up for them, whether it is a major life change, a silly debrief, or an angry rant.',
     image: photos.beachFriends,
     imageAlt: 'Two friends laughing on a Santa Barbara beach at sunset',
@@ -46,8 +46,8 @@ export const life: readonly LifeItem[] = [
   {
     id: 'art',
     tag: 'Art',
-    title: 'I like to make art',
-    text: 'In case the graphic design did not tip you off, I love creating art. My current favorites are sketching and acrylic painting.',
+    title: 'What I make offline',
+    text: 'When I’m away from my laptop, I usually reach for a sketchbook or acrylic paints.',
     image: photos.art,
     imageAlt: 'Colorful sketches and a painted dragon on a wooden table',
     link: links.artPortfolio,
