@@ -24,12 +24,12 @@ function App() {
         <Stats />
         <About />
         <Work />
-        <Pitches />
         <CampusBand />
         <Service />
         <Life />
         <Strengths />
         <Skills />
+        <Pitches />
         <Contact />
       </main>
     </>

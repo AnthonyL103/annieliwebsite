@@ -60,7 +60,7 @@ export const pitches: readonly Pitch[] = [
     title: 'Wirecutter Creator Picks',
     byline: 'An independent product concept by Annie Li',
     summary:
-      'A separate, shareable site where creators publish firsthand product comparisons and keep their favorite gear one tap away from their bio.',
+      'Wirecutter is The New York Times’ product recommendation site. Its writers research, test, and compare products to help readers decide what to buy. My pitch borrows that comparison format for a site where creators share firsthand reviews and keep their favorite products in one place.',
     story: [
       {
         label: 'Context',
