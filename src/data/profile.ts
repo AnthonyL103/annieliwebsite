@@ -21,8 +21,8 @@ export const links = {
     label: 'Resume',
     href: 'https://docs.google.com/document/d/1DlvGYSB4KGO0ugDXWxNuGIeI2b5fWLSBtwvTcgAl5Dw/edit?usp=sharing',
   },
-  coverLetter: {
-    label: 'Cover letter',
+  personalLetter: {
+    label: 'Personal Letter',
     href: 'https://docs.google.com/document/d/1J-RYNSp-6G89nHWtOElZjbNdRNt8lTK2RfZxvxakIv4/edit?usp=sharing',
   },
   coastalWellWoman: { label: 'Coastal Well Woman website', href: 'https://coastalwellwoman.com/' },

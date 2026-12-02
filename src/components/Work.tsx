@@ -70,7 +70,7 @@ export function Work() {
       <div className="mx-auto mt-20 max-w-6xl px-6 sm:px-10">
         <article className="portfolio-card grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-[1fr_0.8fr]">
           <div>
-            <p className="font-mono text-sm font-semibold uppercase tracking-wider text-coral-deep">Retreat Intern</p>
+            <p className="font-mono text-sm font-semibold uppercase tracking-wider text-coral-deep">Grief &amp; Trauma Retreat Intern</p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-navy">Healing with Horses</h2>
             <p className="mt-2 text-sm font-semibold text-muted">Malibu, CA · Apr 30–May 2, 2026</p>
             <p className="mt-5 leading-7 text-ink">
@@ -91,9 +91,8 @@ export function Work() {
       </div>
       <div className="mx-auto mt-5 max-w-6xl px-6 sm:px-10">
         <article className="portfolio-card p-5 sm:p-8">
-          <h2 className="text-xl font-bold text-navy">Independent Childcare</h2>
-          <p className="mt-1 text-sm font-semibold text-muted">Childcare Provider</p>
-          <p className="mt-3 leading-relaxed text-ink">I found my own babysitting jobs throughout high school and college, caring for babies and children and helping with their daily routines and activities.</p>
+          <h2 className="text-xl font-bold text-navy">Babysitting</h2>
+          <p className="mt-3 leading-relaxed text-ink">Throughout high school and college, I babysat for several families, caring for infants and older children, helping with daily routines, and tutoring school-aged kids. I found these jobs on my own by reaching out to families, sharing my experience, and interviewing to get to know them and what they needed.</p>
         </article>
       </div>
     </section>
