@@ -16,7 +16,7 @@ export function Strengths() {
               What makes me a <Mark delay={500}>strong candidate</Mark>
             </>
           }
-          subtitle="The attributes and skills I would bring to a product team."
+          subtitle="How I work with people, solve problems, and make things."
         />
 
         <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-6">

@@ -63,9 +63,9 @@ export const nav = [
 export const navIds = nav.map((n) => n.id)
 
 export const fitnessFirstWeek = [
-  { value: '600', label: 'Followers' },
+  { value: '650', label: 'Followers' },
   { value: '6,000', label: 'Likes' },
-  { value: '60,000', label: 'Views' },
+  { value: '65,000', label: 'Views' },
 ] as const
 
 type IntroHighlight = {

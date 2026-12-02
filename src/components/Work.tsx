@@ -89,6 +89,13 @@ export function Work() {
           />
         </article>
       </div>
+      <div className="mx-auto mt-5 max-w-6xl px-6 sm:px-10">
+        <article className="portfolio-card p-5 sm:p-8">
+          <h2 className="text-xl font-bold text-navy">Independent Childcare</h2>
+          <p className="mt-1 text-sm font-semibold text-muted">Childcare Provider</p>
+          <p className="mt-3 leading-relaxed text-ink">I found my own babysitting jobs throughout high school and college, caring for babies and children and helping with their daily routines and activities.</p>
+        </article>
+      </div>
     </section>
   )
 }

@@ -1,3 +1,5 @@
+import sunsetOne from '../assets/photos/devs-beach-sunset-1.jpg'
+import sunsetTwo from '../assets/photos/devs-beach-sunset-2.jpg'
 import { life, moments } from '../data/life'
 import { accentStyles } from '../lib/accents'
 import { LinkPill } from './LinkPill'
@@ -21,6 +23,7 @@ export function Life() {
             return (
               <Reveal key={l.id} from="rise" delay={(i % 3) * 140}>
                 <article
+                  id={l.firstWeekStats ? 'creator-work' : undefined}
                   className="portfolio-card group overflow-hidden p-3 pb-5"
                 >
 
@@ -64,7 +67,14 @@ export function Life() {
           })}
         </div>
         <div className="relative mx-auto mt-20 max-w-3xl">
-          <p className="font-hand mb-8 text-center text-4xl font-bold text-navy">Little moments</p>
+          <h3 className="font-hand mb-8 text-center text-4xl font-bold text-navy">Fun fact: I love sunsets</h3>
+          <figure className="portfolio-card mb-10 p-3 sm:p-4">
+            <div className="grid grid-cols-2 gap-3">
+              <img src={sunsetOne} alt="A sunset over the ocean at Dev’s Beach" className="aspect-[3/4] w-full rounded-lg object-cover" loading="lazy" />
+              <img src={sunsetTwo} alt="Another view of the sunset from the coast" className="aspect-[3/4] w-full rounded-lg object-cover" loading="lazy" />
+            </div>
+            <figcaption className="px-2 pt-3 text-center text-sm text-ink">Sunset from Dev’s Beach near my house</figcaption>
+          </figure>
           <div className="flex flex-wrap items-start justify-center gap-10 sm:gap-20">
             {moments.map((m, i) => (
               <Reveal key={m.src} from="rise" delay={i * 200}>
