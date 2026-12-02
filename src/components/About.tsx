@@ -61,10 +61,6 @@ export function About() {
               </div>
             </div>
           </Reveal>
-          <article className="portfolio-card mt-4 p-6">
-            <h3 className="text-lg font-bold text-navy">Nudibranch Research</h3>
-            <p className="mt-2 leading-relaxed text-ink">For an ecology lab group project, I analyzed figures on nudibranch activity along the Santa Barbara coast and wrote about how the results lined up with our hypothesis.</p>
-          </article>
         </div>
 
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
