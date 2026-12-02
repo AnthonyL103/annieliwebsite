@@ -17,7 +17,7 @@ export const life: readonly LifeItem[] = [
     id: 'gym',
     tag: 'Fitness',
     title: 'The gym is my second home',
-    text: 'Weight lifting became a true passion last year. When school got hard, the gym gave me a reason to keep showing up, and my confidence grew from staying committed to a goal. It built discipline, a growth mindset, and patience for delayed rewards. When people started asking about my routines, I launched @annieliifts on TikTok to share my workouts, nutrition tips, and how I make healthy habits fit into college life.',
+    text: 'Weight lifting became a true passion last year. When school got hard, the gym gave me a reason to keep showing up, and my confidence grew from staying committed to a goal. It built discipline, a growth mindset, and patience for delayed rewards. When people started asking about my routines, I launched @annieliifts on TikTok. I plan, film, and edit short videos about workouts, nutrition, and fitting healthy habits into college life.',
     image: photos.gym,
     imageAlt: 'A bright gym floor with rows of cardio machines',
     firstWeekStats: fitnessFirstWeek,

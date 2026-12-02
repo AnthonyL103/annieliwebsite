@@ -40,12 +40,12 @@ export const skills: readonly SkillGroup[] = [
   {
     group: 'Product and Business',
     accent: 'sea',
-    items: ['Business development', 'Business strategy', 'Product pitching', 'Usability testing plans'],
+    items: ['Business development', 'Business strategy', 'Product pitching', 'Workflow design', 'Interface mockups', 'Usability testing plans'],
   },
   {
     group: 'Research',
     accent: 'navy',
-    items: ['Scientific research', 'Quantitative analysis', 'Experimental project development', 'Analytical thinking'],
+    items: ['Data analysis', 'Scientific writing', 'Hypothesis testing', 'Experimental design'],
   },
   {
     group: 'Technical',
@@ -55,16 +55,16 @@ export const skills: readonly SkillGroup[] = [
   {
     group: 'Creative',
     accent: 'coral',
-    items: ['Graphic design', 'Social media content', 'Video and reels', 'Sketching and acrylic painting'],
+    items: ['Graphic design', 'Audience analysis', 'Content planning', 'Short-form video editing', 'Event promotion'],
   },
   {
     group: 'Healthcare Operations',
     accent: 'gold',
-    items: ['Patient communication', 'Scheduling', 'Lab order workflows', 'Patient intake and vitals', 'Billing'],
+    items: ['Patient communication', 'Scheduling', 'Specimen collection and submission', 'Lab follow-up', 'Patient intake and vitals', 'Billing'],
   },
   {
     group: 'Leadership',
     accent: 'sea',
-    items: ['Team management', 'Event coordination', 'Audience engagement', 'Volunteer recruitment'],
+    items: ['Team management', 'Event coordination', 'Communications coordination', 'Health education', 'Volunteer recruitment'],
   },
 ]
