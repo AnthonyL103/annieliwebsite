@@ -1,4 +1,4 @@
-import { photos } from '../data/photos'
+import portrait from '../assets/photos/annie-portrait.jpg'
 import { links, profile } from '../data/profile'
 
 export function Hero() {
@@ -33,9 +33,9 @@ export function Hero() {
 
         <div className="intro-portrait w-full max-w-md rounded-[1.2rem] p-px shadow-[0_0_75px_#6487f042]">
           <img
-            src={photos.annieSunset}
-            alt="Annie smiling at the beach at sunset"
-            className="aspect-[5/4] w-full rounded-[1.15rem] object-cover object-[50%_30%] lg:aspect-[4/5]"
+            src={portrait}
+            alt="Portrait of Annie Li at dusk"
+            className="aspect-[4/5] w-full rounded-[1.15rem] object-cover object-top"
             fetchPriority="high"
           />
         </div>

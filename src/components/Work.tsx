@@ -1,3 +1,4 @@
+import retreatPhoto from '../assets/photos/healing-with-horses.jpg'
 import { photos } from '../data/photos'
 import { links } from '../data/profile'
 import { roles, workIntro } from '../data/work'
@@ -65,6 +66,28 @@ export function Work() {
             })}
           </div>
         </div>
+      </div>
+      <div className="mx-auto mt-20 max-w-6xl px-6 sm:px-10">
+        <article className="portfolio-card grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-[1fr_0.8fr]">
+          <div>
+            <p className="font-mono text-sm font-semibold uppercase tracking-wider text-coral-deep">Retreat Intern</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-navy">Healing with Horses</h2>
+            <p className="mt-2 text-sm font-semibold text-muted">Malibu, CA · Apr 30–May 2, 2026</p>
+            <p className="mt-5 leading-7 text-ink">
+              I supported psychotherapist Angela Schellenburg at a grief and trauma retreat for people who had recently lost someone they loved. I helped coordinate the retreat, prepare materials, and set up spaces for grief work, psychotherapy sessions, and Equine Wavelength Therapy activities.
+            </p>
+            <p className="mt-4 leading-7 text-ink">
+              I’ve always loved horses, and this retreat let me see a side of them I hadn’t thought about before. What stayed with me was watching people feel understood by the horses without having to explain what they were going through. Seeing grief and hope share the same space was an experience I’ll carry with me.
+            </p>
+          </div>
+          <Polaroid
+            src={retreatPhoto}
+            alt="Blankets and instruments arranged in a circle overlooking the ocean in Malibu"
+            caption="Our setup by the ocean in Malibu"
+            ratio="aspect-[4/5]"
+            pos="50% 58%"
+          />
+        </article>
       </div>
     </section>
   )
