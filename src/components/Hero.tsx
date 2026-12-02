@@ -13,10 +13,10 @@ export function Hero() {
             {profile.name}
           </h1>
           <p className="mt-7 max-w-xl text-2xl font-semibold leading-tight tracking-tight text-indigo-200 sm:text-4xl">
-            Content creation, product ideas, and healthcare operations.
+            Healthcare operations, product ideas, and content creation.
           </p>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">
-            I study biology at UCSB, create fitness and nutrition content on TikTok, and manage day-to-day operations at Coastal Well Woman. I’m also a board member and social media director for Project CARE, a women’s health club at UCSB.
+            I study biology at UCSB and manage day-to-day operations at Coastal Well Woman. I also serve on the board and lead social media for Project CARE, a women’s health club at UCSB. Outside of that, I make fitness and nutrition videos on TikTok.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href="#pitches" className="rounded-lg bg-indigo-200 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-200">

@@ -10,7 +10,7 @@ const lines: readonly Line[] = [
   { label: 'Phone', text: profile.phone, href: phoneHref },
   { label: 'LinkedIn', text: 'annieli0183', href: links.linkedin.href, external: true },
   { label: 'Resume', text: 'Read my resume', href: links.resume.href, external: true },
-  { label: 'Letter', text: 'Read my cover letter', href: links.coverLetter.href, external: true },
+  { label: 'Letter', text: 'Read my personal letter', href: links.personalLetter.href, external: true },
 ]
 
 export function Contact() {
