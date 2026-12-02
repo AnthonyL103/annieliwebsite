@@ -53,10 +53,10 @@ export const nav = [
   { id: 'top', label: 'Top' },
   { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
-  { id: 'pitches', label: 'Pitches' },
   { id: 'service', label: 'Service' },
   { id: 'life', label: 'Life' },
   { id: 'strengths', label: 'Why me' },
+  { id: 'pitches', label: 'Pitches' },
   { id: 'contact', label: 'Contact' },
 ] as const
 
@@ -75,14 +75,13 @@ type IntroHighlight = {
 }
 
 export const stats: readonly IntroHighlight[] = [
-  { title: '@annieliifts', detail: 'First week on TikTok', metrics: fitnessFirstWeek },
   {
-    title: 'Personal Social Media',
-    detail: 'Followers',
-    metrics: [
-      { value: '8K', label: 'TikTok' },
-      { value: '6K', label: 'Instagram' },
-    ],
+    title: 'Medical Assistant & Office Operations',
+    detail: 'Coastal Well Woman · Patient intake, scheduling, referrals, and lab follow-up',
+  },
+  {
+    title: 'Content Creation',
+    detail: 'Social media marketing, graphic design, and short-form video. I create fitness and nutrition content as @annieliifts.',
   },
   { title: 'Independent Product Pitches', detail: 'Product concepts for Tebra and Wirecutter' },
   {
