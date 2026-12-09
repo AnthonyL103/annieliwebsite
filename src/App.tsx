@@ -26,10 +26,10 @@ function App() {
         <Work />
         <CampusBand />
         <Service />
-        <Life />
         <Strengths />
         <Skills />
         <Pitches />
+        <Life />
         <Contact />
       </main>
     </>
