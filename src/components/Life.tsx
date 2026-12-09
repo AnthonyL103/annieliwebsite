@@ -12,9 +12,9 @@ export function Life() {
     <section id="life" className="portfolio-section relative pb-32 pt-24">
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
         <SectionTitle
-          eyebrow="Outside work"
+          eyebrow="Interests and hobbies"
           accent="gold"
-          title="What I do outside work"
+          title="Outside of Work"
         />
 
         <div className="mt-16 columns-1 gap-8 sm:columns-2 lg:columns-3 [&>*]:mb-9 [&>*]:break-inside-avoid">

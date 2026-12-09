@@ -54,9 +54,9 @@ export const nav = [
   { id: 'about', label: 'About' },
   { id: 'work', label: 'Work' },
   { id: 'service', label: 'Service' },
-  { id: 'life', label: 'Life' },
-  { id: 'strengths', label: 'Why me' },
+  { id: 'strengths', label: 'Skills & Strengths' },
   { id: 'pitches', label: 'Pitches' },
+  { id: 'life', label: 'Outside of Work' },
   { id: 'contact', label: 'Contact' },
 ] as const
 
