@@ -1,3 +1,5 @@
+import cottageLogo from '../assets/photos/cottage-health-logo.png'
+import kinLogo from '../assets/photos/kin-logo.png'
 import { links } from './profile'
 import { photos } from './photos'
 import type { ServiceItem } from './types'
@@ -29,6 +31,7 @@ export const service: readonly ServiceItem[] = [
   },
   {
     id: 'kin',
+    logo: kinLogo,
     tag: 'Teaching',
     title: 'Elementary School Instructor',
     org: 'Kids In Nutrition UCSB',
@@ -39,6 +42,7 @@ export const service: readonly ServiceItem[] = [
   },
   {
     id: 'ed',
+    logo: cottageLogo,
     tag: 'Healthcare',
     title: 'Emergency Department Volunteer',
     org: 'Santa Barbara Cottage Hospital',
