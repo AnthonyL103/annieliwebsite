@@ -41,6 +41,7 @@ export type ServiceItem = {
   readonly image?: string
   readonly imageAlt?: string
   readonly imagePos?: string
+  readonly logo?: string
   /** Use `contain` for logos so they are never cropped. */
   readonly imageFit?: 'cover' | 'contain'
   readonly link?: LinkRef

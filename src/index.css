@@ -100,6 +100,54 @@ body {
   box-shadow: 0 12px 32px #182b5a1a;
 }
 
+.service-section {
+  background:
+    radial-gradient(ellipse at 95% 0%, #f9cfe9, transparent 55%),
+    radial-gradient(ellipse at 4% 88%, #c1ece5, transparent 55%),
+    linear-gradient(140deg, #e4dbff, #d8e2ff);
+}
+
+.service-banner {
+  --service-accent: #593a92;
+  --service-paper: #f1e9ff;
+  --service-pattern: #8a62c021;
+  border: 1px solid #ffffffd9;
+  background:
+    linear-gradient(105deg, var(--service-paper) 30%, transparent 82%),
+    radial-gradient(circle, var(--service-pattern) 1.5px, transparent 1.75px) 0 0 / 16px 16px,
+    var(--service-paper);
+  box-shadow: 0 10px 28px #422a6920;
+}
+
+#care-social {
+  --service-accent: #872855;
+  --service-paper: #ffe5f2;
+  --service-pattern: #d4569b23;
+  background:
+    linear-gradient(95deg, #ffe5f2 18%, #ffe5f233 80%),
+    repeating-linear-gradient(0deg, transparent 0 19px, var(--service-pattern) 19px 38px),
+    repeating-linear-gradient(90deg, transparent 0 19px, var(--service-pattern) 19px 38px),
+    #f7d4f2;
+}
+
+#kin {
+  --service-accent: #21614f;
+  --service-paper: #dff8ed;
+  --service-pattern: #38897029;
+}
+
+#ed {
+  --service-accent: #294f89;
+  --service-paper: #e5efff;
+  --service-pattern: #5577bd2e;
+}
+
+.service-icon {
+  color: var(--service-accent);
+  background-color: #ffffffc9;
+  box-shadow: 0 0 0 1px var(--service-pattern);
+}
+
 @media (min-width: 48rem) {
   section[id] { scroll-margin-top: 3.5rem; }
 }
