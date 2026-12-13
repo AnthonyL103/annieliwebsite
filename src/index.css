@@ -448,45 +448,66 @@ html.lenis, html.lenis body { height: auto; }
 .annie-mischievous .annie-hand-left { bottom: 5%; left: 40%; transform: rotate(-37deg); }
 .annie-mischievous .annie-hand-right { bottom: 10%; left: 49%; transform: rotate(37deg); }
 
-.project-banner {
-  background-image:
-    linear-gradient(110deg, #ffffff85 18%, transparent 78%),
-    radial-gradient(circle, color-mix(in srgb, currentColor 12%, transparent) 1.2px, transparent 1.5px);
-  background-size: auto, 17px 17px;
-}
-
 .eatclean-reveal {
   background-image: radial-gradient(ellipse at 100% 0%, #527551 0%, transparent 62%);
 }
 
 .projects-index {
   background:
-    radial-gradient(ellipse at 6% 14%, #a0dceb 0%, transparent 48%),
-    radial-gradient(ellipse at 99% 65%, #cfbef7 0%, transparent 55%),
-    linear-gradient(150deg, #b9d1f1, #dbe5ff);
+    radial-gradient(ellipse at 0% 0%, #dae9fb 0%, transparent 55%),
+    #f1f4fb;
 }
 
-.projects-intro {
-  background:
-    radial-gradient(ellipse at 95% 50%, #5345a7 0%, transparent 55%),
-    radial-gradient(ellipse at 0% 100%, #12627a 0%, transparent 60%),
-    #151e42;
+.projects-ribbon {
+  display: none;
 }
 
-.projects-orbit {
-  position: absolute;
-  inset: -30% -10% -40% 38%;
-  z-index: -1;
-  pointer-events: none;
-  transform: rotate(-12deg);
-  background:
-    radial-gradient(ellipse at center, transparent 39%, #b6b4ff69 40%, transparent 41% 53%, #b6b4ff4d 54%, transparent 55%),
-    radial-gradient(circle, #d3deff75 1px, transparent 1.5px) 0 0 / 22px 22px;
-  mask-image: linear-gradient(to right, transparent, #000 55%);
+@media (min-width: 64rem) {
+  .projects-ribbon {
+    display: block;
+    position: absolute;
+    inset: 0 0 0 60%;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: radial-gradient(circle, #7085af47 1px, transparent 1.4px) 0 0 / 13px 13px;
+    mask-image: linear-gradient(90deg, transparent, #000 23%, #000 92%, transparent);
+  }
+
+  .projects-ribbon::before,
+  .projects-ribbon::after {
+    content: '';
+    position: absolute;
+    inset: 24% -5% 24% 0;
+    border-radius: 60% 30% 60% 30%;
+    transform: rotate(-10deg);
+  }
+
+  .projects-ribbon::before {
+    background: linear-gradient(115deg, #c4dcee, #a7bbdc 48%, #d5c4e6);
+  }
+
+  .projects-ribbon::after {
+    inset: 34% -8% 12% 6%;
+    border-block: 1px solid #667dac61;
+    transform: rotate(-15deg);
+  }
 }
 
-.projects-shelf {
-  border: 1px solid #ffffff9e;
-  background: #ecf3ff80;
-  box-shadow: 0 8px 24px #35478412;
+@media (prefers-reduced-motion: no-preference) {
+  .intro-enter {
+    animation: intro-rise-in 850ms cubic-bezier(.2, .75, .25, 1) both;
+  }
+
+  .intro-enter-title { animation-delay: 120ms; }
+  .intro-enter-copy { animation-delay: 340ms; }
+  .intro-enter-portrait {
+    --intro-offset-x: 42px;
+    animation-delay: 220ms;
+  }
+}
+
+@keyframes intro-rise-in {
+  from { opacity: 0; transform: translate(var(--intro-offset-x, 0), 28px); }
+  to { opacity: 1; transform: translate(0, 0); }
 }
