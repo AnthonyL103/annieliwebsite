@@ -12,11 +12,11 @@ export const pitches: readonly Pitch[] = [
     story: [
       {
         label: 'Context',
-        text: 'Coastal Well Woman runs almost entirely on Tebra, a platform for records, scheduling, billing, and secure messages. I use it every day, and I noticed that several routine tasks take more steps than they should.',
+        text: 'Coastal Well Woman relied on Tebra, a platform for records, scheduling, billing, and secure messages. I used it daily and noticed several routine tasks took more steps than they should.',
       },
       {
         label: 'The problem',
-        text: 'To send a portal invitation I open each chart, check Demographics, and invite the patient by hand. Tebra cannot filter by activation, and its “active” label only means an account exists, not that the patient ever logged in. Patients without portal access end up calling, and the office phone stacks up.',
+        text: 'To send a portal invitation I had to open each chart, check Demographics, and invite the patient by hand. Tebra cannot filter by activation, and its “active” label only means an account exists, not that the patient ever logged in. Patients without portal access end up calling, and the office phone stacks up.',
       },
       {
         label: 'Proposed workflow',

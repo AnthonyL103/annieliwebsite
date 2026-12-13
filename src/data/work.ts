@@ -2,8 +2,8 @@ import type { WorkRole } from './types'
 
 export const workIntro = {
   org: 'Coastal Well Woman',
-  place: 'Goleta, CA · August 2025–present',
-  text: 'A women’s health practice owned by Laura Abrignani, NP, where I wear two hats: running the front of the office and helping grow the practice itself.',
+  place: 'Goleta, CA · August 2025–October 2026',
+  text: 'A women’s health practice owned by Laura Abrignani, NP, where I managed front-office operations and helped grow the practice.',
 } as const
 
 export const roles: readonly WorkRole[] = [
@@ -12,7 +12,7 @@ export const roles: readonly WorkRole[] = [
     eyebrow: 'Office Manager and Medical Assistant',
     title: 'Keeping the practice running',
     summary:
-      'I coordinate scheduling, referrals, patient communications, lab orders, and billing, and I support clinical visits from intake to room preparation.',
+      'I coordinated scheduling, referrals, patient communications, lab orders, and billing, and supported clinical visits from intake to room preparation.',
     bullets: [
       'Coordinate appointments, laboratory result workflows, and daily administrative operations.',
       'Take vitals, prepare exam rooms, and collect and submit specimens for testing. Follow up on lab results.',
@@ -25,7 +25,7 @@ export const roles: readonly WorkRole[] = [
     eyebrow: 'Personal Assistant to the practice owner',
     title: 'Growing the business side',
     summary:
-      'My job goes beyond office management. I help plan events, design graphics, and refine how the practice reaches new patients.',
+      'I also helped plan events, designed graphics, and refined how the practice reached new patients.',
     bullets: [
       'Manage clinic social media, create patient and event materials, and help plan events.',
       'Improve the practice website and look for ways to simplify office workflows.',

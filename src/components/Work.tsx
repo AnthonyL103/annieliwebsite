@@ -33,7 +33,7 @@ export function Work() {
         </div>
 
         <div>
-          <SectionTitle align="left" eyebrow="where I work" accent="sea" title={workIntro.org} subtitle={workIntro.text} />
+          <SectionTitle align="left" eyebrow="Professional experience" accent="sea" title={workIntro.org} subtitle={workIntro.text} />
           <Reveal delay={200}>
             <div className="mt-5">
               <LinkPill link={links.coastalWellWoman} accent="sea" />

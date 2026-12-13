@@ -1,4 +1,3 @@
-import { links } from './profile'
 import type { SkillGroup, Strength } from './types'
 
 export const strengths: readonly Strength[] = [
@@ -17,50 +16,58 @@ export const strengths: readonly Strength[] = [
   {
     id: 'software',
     title: 'Software fluency',
-    text: 'My Python coursework and daily software use help me talk comfortably with engineering teams. Breaking problems into smaller steps, tracing code, and working through errors taught me to describe problems precisely and ask focused questions. I bring that approach to understanding workflows, clarifying requirements, and discussing implementation options.',
+    text: 'Working through Python coursework and building a web prototype taught me to break problems into smaller steps, trace errors, and ask more precise questions. I bring that approach to documenting workflows, clarifying requirements, and discussing implementation options.',
     accent: 'palm',
-  },
-  {
-    id: 'design',
-    title: 'Graphic design',
-    text: 'I design graphics for Coastal Well Woman, including events I helped plan and everyday office needs. More of my work, including creative videos, lives on the Project CARE UCSB and Coastal Well Woman Instagram accounts.',
-    link: links.designPortfolio,
-    accent: 'coral',
   },
   {
     id: 'analytical',
     title: 'An analytical and creative mind',
     text: 'I look closely at how people use a platform, spot ways to improve their experience, and connect user needs with business goals. My product pitches show this in action.',
-    link: links.pitchPortfolio,
     accent: 'gold',
   },
 ]
 
 export const skills: readonly SkillGroup[] = [
   {
+    group: 'Technical',
+    accent: 'palm',
+    items: ['HTML', 'CSS', 'JavaScript', 'Python', 'Figma Make', 'Mobile app design', 'Interactive prototyping', 'AI-assisted development', 'Debugging and prototype testing'],
+  },
+  {
     group: 'Product and Business',
     accent: 'sea',
-    items: ['Business development', 'Business strategy', 'Product pitching', 'Workflow design', 'Interface mockups', 'Usability testing plans'],
+    items: ['Business development', 'Business strategy', 'Product pitching', 'Workflow design', 'Feature prioritization', 'Usability test planning'],
   },
   {
     group: 'Research',
     accent: 'navy',
-    items: ['Data analysis', 'Scientific writing', 'Hypothesis testing', 'Experimental design'],
-  },
-  {
-    group: 'Technical',
-    accent: 'palm',
-    items: ['Python', 'Tebra EHR', 'AI tools for learning', 'Basic software skills'],
+    items: [
+      'Data analysis and interpretation',
+      'Drawing evidence-based conclusions',
+      'Scientific writing',
+      'Hypothesis testing and experimental design',
+      'AI-assisted research and synthesis',
+      'Case study development',
+      'Evidence-based iteration',
+    ],
   },
   {
     group: 'Creative',
     accent: 'coral',
-    items: ['Graphic design', 'Audience analysis', 'Content planning', 'Short-form video editing', 'Event promotion'],
+    items: [
+      'Social media marketing',
+      'Content strategy and planning',
+      'Content creation',
+      'Short-form video production and editing',
+      'Graphic design',
+      'Audience analysis and engagement',
+      'Event promotion',
+    ],
   },
   {
     group: 'Healthcare Operations',
     accent: 'gold',
-    items: ['Patient communication', 'Scheduling', 'Specimen collection and submission', 'Lab follow-up', 'Patient intake and vitals', 'Billing'],
+    items: ['Tebra EHR', 'Patient communication', 'Scheduling', 'Specimen collection and submission', 'Lab follow-up', 'Patient intake and vitals', 'Billing'],
   },
   {
     group: 'Leadership',

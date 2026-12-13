@@ -35,27 +35,14 @@ export const links = {
     label: 'My art portfolio',
     href: 'https://drive.google.com/drive/folders/18-hnOGmmJ5fN5v1XM4ock0PHm5Ef-bzs?usp=drive_link',
   },
-  singingCover: {
-    label: 'Hear my cover of Somebody Else',
-    href: 'https://drive.google.com/file/d/1N6y-hicIshkLBWjc6SoR3hfmjh-WNT6W/view?usp=sharing',
-  },
-  designPortfolio: {
-    label: 'Graphic design portfolio',
-    href: 'https://drive.google.com/drive/folders/1v2lgpq2H9gSUXw6dVv-oDF0Lii-sRGux?usp=drive_link',
-  },
-  pitchPortfolio: {
-    label: 'Product pitch portfolio',
-    href: 'https://drive.google.com/drive/folders/1sAZ2WM64AD7nQlz8-_a_jg1w37YF0-IW?usp=drive_link',
-  },
 } as const satisfies Record<string, LinkRef>
 
 export const nav = [
   { id: 'top', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'work', label: 'Work' },
+  { id: 'projects', label: 'Technical Projects' },
+  { id: 'work', label: 'Professional Experience' },
   { id: 'strengths', label: 'Skills & Strengths' },
-  { id: 'service', label: 'Community' },
+  { id: 'service', label: 'Community Contributions' },
   { id: 'life', label: 'Outside of Work' },
   { id: 'contact', label: 'Contact' },
 ] as const

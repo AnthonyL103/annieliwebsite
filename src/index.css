@@ -280,3 +280,181 @@ html.lenis, html.lenis body { height: auto; }
   .mark { background-size: 100% 100%; transition: none; }
   *, *::before, *::after { animation: none !important; }
 }
+
+.ali-note { animation: ali-arrive 360ms cubic-bezier(.2,.85,.35,1.25) both; }
+@keyframes ali-arrive {
+  from { opacity: 0; transform: translateY(16px) scale(.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ali-note { animation: none; }
+}
+.ali-avatar {
+  position: relative;
+  flex: 0 0 4.5rem;
+  height: 5.3rem;
+  isolation: isolate;
+}
+.ali-avatar span, .ali-face i, .ali-face b { position: absolute; display: block; }
+.ali-hair {
+  inset: 7% 12% 10%;
+  border-radius: 48% 48% 33% 33%;
+  background: linear-gradient(135deg, #2c1932, #533247 65%, #261429);
+  box-shadow: inset 4px 2px #71495d;
+}
+.ali-shirt {
+  inset: 72% 22% 0;
+  border-radius: 50% 50% 32% 32%;
+  background: #a98cf5;
+  border: 2px solid #7555bb;
+}
+.ali-face {
+  inset: 24% 23% 29%;
+  border-radius: 45% 45% 48% 48%;
+  background: #ffc29e;
+  box-shadow: inset 0 -3px #ec9d87;
+}
+.ali-face i {
+  top: 39%; left: 23%;
+  width: 5px; height: 7px;
+  border-radius: 60%;
+  background: #312238;
+  box-shadow: 15px 0 #312238, -4px 8px #ed8c8f, 19px 8px #ed8c8f;
+}
+.ali-face b {
+  left: 44%; top: 62%;
+  width: 7px; height: 5px;
+  border-radius: 0 0 80% 80%;
+  background: #9b4658;
+}
+.ali-fringe {
+  inset: 13% 21% 53%;
+  background: #41253c;
+  border-radius: 80% 60% 10% 65%;
+  transform: rotate(-21deg);
+}
+.ali-sparkle { right: 0; top: 1%; color: #a05ac9; font-size: 1.25rem; }
+.ali-bubble { position: relative; }
+.ali-bubble::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  left: -6px;
+  border-left: 1px solid #c4b5fd;
+  border-bottom: 1px solid #c4b5fd;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: #f5f3ff;
+}
+.ali-note-reversed .ali-bubble::before {
+  top: auto;
+  bottom: 1.5rem;
+  left: auto;
+  right: -6px;
+  transform: rotate(225deg);
+}
+
+.annie-hand {
+  display: none !important;
+  width: 0.68rem;
+  height: 0.85rem;
+  border: 1px solid #d38470;
+  border-radius: 45%;
+  background: #ffc29e;
+}
+.annie-shrug .annie-hand,
+.annie-facepalm .annie-hand-left,
+.annie-chef .annie-hand-right,
+.annie-mischievous .annie-hand { display: block !important; }
+.annie-shrug .annie-hand-left { left: 2%; bottom: 22%; transform: rotate(-35deg); }
+.annie-shrug .annie-hand-right { right: 2%; bottom: 22%; transform: rotate(35deg); }
+.annie-teacher .ali-fringe {
+  inset: 13% 25% 69%;
+  border-radius: 80% 65% 25% 25%;
+  transform: rotate(-9deg);
+}
+.annie-teacher .annie-prop {
+  top: 39%;
+  left: 20%;
+  width: 1.22rem;
+  height: 1.02rem;
+  border: 3px solid #231936;
+  border-radius: 30%;
+  background: #dbf9ff4d;
+  box-shadow: 1.46rem 0 0 -3px #dbf9ff80, 1.46rem 0 #231936;
+}
+.annie-teacher .annie-prop::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 23%;
+  width: 0.47rem;
+  border-top: 3px solid #231936;
+}
+.annie-facepalm .annie-hand-left {
+  left: 43%;
+  top: 37%;
+  width: 0.8rem;
+  height: 1.55rem;
+  transform: rotate(-32deg);
+  transform-origin: bottom center;
+  box-shadow: inset -3px 0 #edab90;
+}
+.annie-facepalm .annie-hand-left::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 2px;
+  height: 0.5rem;
+  border-radius: 45%;
+  background: repeating-linear-gradient(90deg, transparent 0 2px, #d38470 2px 3px);
+}
+.annie-facepalm .annie-hand-left::after {
+  content: '';
+  position: absolute;
+  top: 96%;
+  left: 1px;
+  width: 0.7rem;
+  height: 0.95rem;
+  border-radius: 2px 2px 5px 5px;
+  background: #a98cf5;
+  border: 1px solid #7555bb;
+}
+.annie-facepalm .ali-face b { transform: rotate(180deg); }
+.annie-chef .annie-prop {
+  inset: 0 27% auto;
+  height: 1rem;
+  border: 1px solid #c4b5fd;
+  border-radius: 55% 55% 25% 25%;
+  background: white;
+  box-shadow: -5px -2px 0 -1px white, 5px -2px 0 -1px white;
+}
+.annie-chef .annie-hand-right { right: 12%; bottom: 12%; transform: rotate(27deg); }
+.annie-chef .annie-hand-right::before {
+  content: '';
+  position: absolute;
+  bottom: 60%;
+  left: 37%;
+  width: 0.22rem;
+  height: 1.16rem;
+  border-radius: 50% 50% 20% 20%;
+  background: #875744;
+}
+.annie-confused .ali-sparkle { top: -7%; right: -3%; font-weight: 900; transform: rotate(15deg); }
+.annie-confused .ali-face b { width: 5px; border-radius: 50%; }
+.annie-mischievous .ali-face b { width: 9px; transform: rotate(-18deg); }
+.annie-mischievous .annie-hand-left { bottom: 5%; left: 40%; transform: rotate(-37deg); }
+.annie-mischievous .annie-hand-right { bottom: 10%; left: 49%; transform: rotate(37deg); }
+
+.project-banner {
+  background-image:
+    linear-gradient(110deg, #ffffff85 18%, transparent 78%),
+    radial-gradient(circle, color-mix(in srgb, currentColor 12%, transparent) 1.2px, transparent 1.5px);
+  background-size: auto, 17px 17px;
+}
+
+.eatclean-reveal {
+  background-image: radial-gradient(ellipse at 100% 0%, #527551 0%, transparent 62%);
+}
