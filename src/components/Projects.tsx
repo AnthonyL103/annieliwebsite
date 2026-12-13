@@ -1,6 +1,7 @@
 import { pitches } from '../data/pitches'
 import { EatClean } from './EatClean'
 import { PitchFeature } from './PitchFeature'
+import { Reveal } from './Reveal'
 
 const [eatClean, tebra, creatorPicks] = [
   {
@@ -32,7 +33,7 @@ function ProjectBanner({ item, featured = false }: { item: typeof eatClean | typ
   return (
     <article className={`project-banner relative flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border p-5 shadow-sm sm:p-7 ${item.color}`}>
       {item.id === 'eatclean' ? (
-        <div aria-hidden="true" className="pointer-events-none relative order-last mt-5 h-32 w-40 self-center sm:absolute sm:right-7 sm:top-1/2 sm:mt-0 sm:w-48 sm:-translate-y-1/2">
+        <div aria-hidden="true" className="pointer-events-none relative order-last mt-5 h-32 w-40 self-center sm:absolute sm:right-10 sm:top-1/2 sm:mt-0 sm:w-48 sm:-translate-y-1/2 sm:scale-110 lg:right-16 lg:scale-125">
           <div className="absolute left-2 top-0 w-21 -rotate-9 rounded-2xl border-2 border-[#456241] bg-[#faf7ef] p-2 shadow-md">
             <div className="mx-auto mb-2 h-1 w-5 rounded-full bg-[#456241]" />
             <div className="rounded-lg bg-[#cfdfbc] p-1.5 text-[0.55rem] font-extrabold text-[#30482d]">Meal plan</div>
@@ -51,7 +52,7 @@ function ProjectBanner({ item, featured = false }: { item: typeof eatClean | typ
           <span className="absolute right-4 top-0 text-xl text-[#987321]">✦</span>
         </div>
       ) : (
-        <div aria-hidden="true" className="pointer-events-none relative order-last mt-5 h-28 w-48 max-w-full self-center">
+        <div aria-hidden="true" className="pointer-events-none relative order-last mt-5 h-32 w-56 max-w-full self-center">
           {figures.filter((_, index) => index === 0 || index === (item.id === 'tebra' ? 2 : 1)).map((figure, index) => (
             <div
               key={figure.src}
@@ -65,7 +66,7 @@ function ProjectBanner({ item, featured = false }: { item: typeof eatClean | typ
       )}
       <p className="text-sm font-bold">{item.category}</p>
       <h3 className={`mt-2 font-extrabold tracking-tight text-navy ${featured ? 'text-3xl sm:pr-48 sm:text-5xl' : 'text-2xl'}`}>{item.name}</h3>
-      <p className={`mb-5 mt-3 max-w-xl flex-1 leading-relaxed text-ink ${featured ? 'sm:max-w-[calc(100%-13rem)]' : ''}`}>{item.summary}</p>
+      <p className={`mb-5 mt-3 max-w-xl flex-1 leading-relaxed text-ink ${featured ? 'sm:max-w-[calc(100%-15rem)]' : ''}`}>{item.summary}</p>
       <a href={`#/projects/${item.id}`} className="w-fit rounded-full border border-current bg-white/85 px-4 py-2 text-sm font-extrabold shadow-[0_3px_0_currentColor] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
         See {item.name} <span aria-hidden="true">→</span>
       </a>
@@ -78,7 +79,7 @@ export function Projects({ projectId, subpage }: { projectId: string; subpage: s
   const pitch = pitches.find(({ id }) => id === projectId)
 
   return (
-    <section className="portfolio-section pb-24 pt-16">
+    <section className={`portfolio-section pb-20 ${project ? 'pt-16' : 'projects-index pt-8 sm:pt-12'}`}>
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
         {project ? (
           <>
@@ -106,21 +107,34 @@ export function Projects({ projectId, subpage }: { projectId: string; subpage: s
           </>
         ) : (
           <>
-            <h1 className="text-5xl font-bold tracking-tight text-navy sm:text-7xl">Technical Projects</h1>
-            <p className="mt-5 text-xl text-ink">I’ve been working on several different projects.</p>
-            <section aria-labelledby="original-apps" className="mt-10">
-              <h2 id="original-apps" className="mb-4 text-2xl font-bold text-navy sm:text-3xl">Mobile Apps</h2>
-              <ProjectBanner item={eatClean} featured />
-            </section>
-            <div className="mt-10 grid gap-8 md:grid-cols-2">
-              <section aria-labelledby="workflow-improvements" className="grid grid-rows-[auto_1fr]">
-                <h2 id="workflow-improvements" className="mb-4 text-2xl font-bold text-navy sm:text-3xl">Workflow Improvements</h2>
-                <ProjectBanner item={tebra} />
+            <Reveal from="rise">
+              <header className="projects-intro relative isolate overflow-hidden rounded-[2rem] border border-indigo-300/25 px-6 py-10 text-white shadow-xl sm:px-10 sm:py-14">
+                <div className="projects-orbit" aria-hidden="true" />
+                <h1 className="relative text-4xl font-extrabold tracking-tight sm:text-6xl">Technical Projects</h1>
+                <p className="relative mt-4 max-w-xl text-base leading-relaxed text-indigo-100 sm:text-lg">
+                  I build apps and prototype ideas for the tools people already use.
+                </p>
+              </header>
+            </Reveal>
+            <Reveal from="rise" delay={100} className="mt-7">
+              <section aria-labelledby="original-apps" className="projects-shelf rounded-[1.75rem] p-3 sm:p-5">
+                <h2 id="original-apps" className="mb-3 px-2 text-xl font-bold text-navy sm:text-2xl">Mobile Apps</h2>
+                <ProjectBanner item={eatClean} featured />
               </section>
-              <section aria-labelledby="independent-concepts" className="grid grid-rows-[auto_1fr]">
-                <h2 id="independent-concepts" className="mb-4 text-2xl font-bold text-navy sm:text-3xl">Independent Concepts</h2>
-                <ProjectBanner item={creatorPicks} />
-              </section>
+            </Reveal>
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              <Reveal from="rise" delay={135} className="grid">
+                <section aria-labelledby="workflow-improvements" className="projects-shelf grid grid-rows-[auto_1fr] rounded-[1.75rem] p-3 sm:p-5">
+                  <h2 id="workflow-improvements" className="mb-3 px-2 text-xl font-bold text-navy sm:text-2xl">Workflow Improvements</h2>
+                  <ProjectBanner item={tebra} />
+                </section>
+              </Reveal>
+              <Reveal from="rise" delay={220} className="grid">
+                <section aria-labelledby="independent-concepts" className="projects-shelf grid grid-rows-[auto_1fr] rounded-[1.75rem] p-3 sm:p-5">
+                  <h2 id="independent-concepts" className="mb-3 px-2 text-xl font-bold text-navy sm:text-2xl">Independent Concepts</h2>
+                  <ProjectBanner item={creatorPicks} />
+                </section>
+              </Reveal>
             </div>
           </>
         )}
