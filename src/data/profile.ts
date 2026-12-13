@@ -50,17 +50,15 @@ export const links = {
 } as const satisfies Record<string, LinkRef>
 
 export const nav = [
-  { id: 'top', label: 'Top' },
+  { id: 'top', label: 'Home' },
   { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
   { id: 'work', label: 'Work' },
-  { id: 'service', label: 'Service' },
   { id: 'strengths', label: 'Skills & Strengths' },
-  { id: 'pitches', label: 'Pitches' },
+  { id: 'service', label: 'Community' },
   { id: 'life', label: 'Outside of Work' },
   { id: 'contact', label: 'Contact' },
 ] as const
-
-export const navIds = nav.map((n) => n.id)
 
 export const fitnessFirstWeek = [
   { value: '650', label: 'Followers' },

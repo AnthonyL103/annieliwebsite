@@ -33,9 +33,9 @@ export function About() {
               Working at the clinic got me curious about how software could make everyday tasks easier. That’s what led me to design my own product pitches.
             </p>
             <nav aria-label="Explore my work" className="mt-6 flex flex-wrap gap-2">
-              <a href="#pitches" className="rounded-lg border border-navy/25 px-3 py-2 text-sm font-semibold text-navy hover:bg-white">Product & Tech</a>
+              <a href="#/projects" className="rounded-lg border border-navy/25 px-3 py-2 text-sm font-semibold text-navy hover:bg-white">Product & Tech</a>
               <a href="#creator-work" className="rounded-lg border border-navy/25 px-3 py-2 text-sm font-semibold text-navy hover:bg-white">Social Media & Marketing</a>
-              <a href="#work" className="rounded-lg border border-navy/25 px-3 py-2 text-sm font-semibold text-navy hover:bg-white">Healthcare & Education</a>
+              <a href="#/work" className="rounded-lg border border-navy/25 px-3 py-2 text-sm font-semibold text-navy hover:bg-white">Healthcare & Education</a>
             </nav>
           </Reveal>
 
