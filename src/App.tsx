@@ -14,8 +14,7 @@ import { Work } from './components/Work'
 import { nav } from './data/profile'
 
 const pages = {
-  top: <><Hero /><Stats /></>,
-  about: <><About /><CampusBand /></>,
+  top: <><Hero /><About /><Stats /><CampusBand /></>,
   work: <Work />,
   strengths: <><Strengths /><Skills /></>,
   service: <Service />,
@@ -34,14 +33,15 @@ function getHash() {
 
 function App() {
   const hash = useSyncExternalStore(subscribeToHash, getHash)
-  const [route, detail = ''] = hash.replace(/^#\/?/, '').split('/')
+  const [route, detail = '', subpage = ''] = hash.replace(/^#\/?/, '').split('/')
   const pageId = route === 'pitches' || route === 'eatclean' ? 'projects'
+    : route === 'about' ? 'top'
     : route === 'creator-work' ? 'life'
     : route === 'healing-with-horses' ? 'service'
     : route === 'skills' ? 'strengths'
     : nav.find(({ id }) => id === route)?.id ?? 'top'
   const projectId = route === 'eatclean' ? 'eatclean' : detail
-  const anchor = ['creator-work', 'healing-with-horses', 'skills'].includes(route) ? route : ''
+  const anchor = ['about', 'creator-work', 'healing-with-horses', 'skills'].includes(route) ? route : ''
   const main = useRef<HTMLElement>(null)
   const previousHash = useRef(hash)
 
@@ -57,8 +57,8 @@ function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <Nav active={pageId} />
-      <main key={hash} ref={main} tabIndex={-1} className="grow overflow-x-clip focus:outline-none">
-        {pageId === 'projects' ? <Projects projectId={projectId} /> : pages[pageId]}
+      <main key={hash} ref={main} tabIndex={-1} className={`grow overflow-x-clip focus:outline-none ${pageId === 'contact' ? 'flex' : ''}`}>
+        {pageId === 'projects' ? <Projects projectId={projectId} subpage={subpage} /> : pages[pageId]}
       </main>
     </div>
   )

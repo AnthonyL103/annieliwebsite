@@ -13,10 +13,10 @@ export function Hero() {
             {profile.name}
           </h1>
           <p className="mt-7 max-w-xl text-2xl font-semibold leading-tight tracking-tight text-indigo-200 sm:text-4xl">
-            Running a clinic taught me what better software could do.
+            I turn everyday friction into product ideas.
           </p>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">
-            I’m a biology student at UCSB and a medical assistant at Coastal Well Woman, where I help run the day-to-day operations of a women’s health practice. That work sparked my interest in tech and product management. I want to build tools that make everyday work easier for the people who use them.
+            I got interested in product management while working at a women’s health clinic. Sending a simple portal invitation meant opening patient charts one by one, so I designed a faster workflow. With EatClean, I took an idea from my own kitchen and built a working prototype. I want to work on products where I can understand how people do things today, build a better option, and see whether it actually helps.
           </p>
           <p className="mt-3 max-w-lg text-base leading-relaxed text-slate-300">
             I also serve on the board and lead social media for Project CARE, and I make fitness and nutrition videos on TikTok.

@@ -27,10 +27,10 @@ export function About() {
           />
           <Reveal delay={150}>
             <p className="mt-6 text-lg leading-relaxed text-ink">
-              I’m Annie, a biology student at UC Santa Barbara. I help run a women’s health practice, lead social media for Project CARE, and make fitness and nutrition videos.
+              I’m a UCSB student, a Project CARE board member and social media director, and a fitness and nutrition creator.
             </p>
             <p className="mt-4 text-lg leading-relaxed text-muted">
-              Working at the clinic got me curious about how software could make everyday tasks easier. That’s what led me to design my own product pitches.
+              Working in a clinic taught me to pay attention to how people use software under pressure. Creating content taught me to listen to the questions people actually ask. Both shape the way I approach product ideas.
             </p>
             <nav aria-label="Explore my work" className="mt-6 flex flex-wrap gap-2">
               <a href="#/projects" className="rounded-lg border border-navy/25 px-3 py-2 text-sm font-semibold text-navy hover:bg-white">Product & Tech</a>

@@ -58,7 +58,6 @@ export const life: readonly LifeItem[] = [
     tag: 'Performing',
     title: 'I grew up performing',
     text: 'I have been on stage since I was little: a ballerina for more than seven years, a varsity cheerleader for three, an actress, and a competitive singer through middle and high school. Whenever I get a moment alone, in the car, in the shower, or at home, I sing my heart out.',
-    link: links.singingCover,
     accent: 'navy',
   },
   {
