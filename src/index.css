@@ -458,3 +458,35 @@ html.lenis, html.lenis body { height: auto; }
 .eatclean-reveal {
   background-image: radial-gradient(ellipse at 100% 0%, #527551 0%, transparent 62%);
 }
+
+.projects-index {
+  background:
+    radial-gradient(ellipse at 6% 14%, #a0dceb 0%, transparent 48%),
+    radial-gradient(ellipse at 99% 65%, #cfbef7 0%, transparent 55%),
+    linear-gradient(150deg, #b9d1f1, #dbe5ff);
+}
+
+.projects-intro {
+  background:
+    radial-gradient(ellipse at 95% 50%, #5345a7 0%, transparent 55%),
+    radial-gradient(ellipse at 0% 100%, #12627a 0%, transparent 60%),
+    #151e42;
+}
+
+.projects-orbit {
+  position: absolute;
+  inset: -30% -10% -40% 38%;
+  z-index: -1;
+  pointer-events: none;
+  transform: rotate(-12deg);
+  background:
+    radial-gradient(ellipse at center, transparent 39%, #b6b4ff69 40%, transparent 41% 53%, #b6b4ff4d 54%, transparent 55%),
+    radial-gradient(circle, #d3deff75 1px, transparent 1.5px) 0 0 / 22px 22px;
+  mask-image: linear-gradient(to right, transparent, #000 55%);
+}
+
+.projects-shelf {
+  border: 1px solid #ffffff9e;
+  background: #ecf3ff80;
+  box-shadow: 0 8px 24px #35478412;
+}
