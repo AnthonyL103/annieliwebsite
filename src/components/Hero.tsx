@@ -22,10 +22,10 @@ export function Hero() {
             I also serve on the board and lead social media for Project CARE, and I make fitness and nutrition videos on TikTok.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#pitches" className="rounded-lg bg-indigo-200 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-200">
-              View product pitches
+            <a href="#/projects" className="rounded-lg bg-indigo-200 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-200">
+              View projects
             </a>
-            <a href="#contact" className="rounded-lg border border-slate-500 px-5 py-3 text-sm font-bold text-white transition hover:border-slate-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-200">
+            <a href="#/contact" className="rounded-lg border border-slate-500 px-5 py-3 text-sm font-bold text-white transition hover:border-slate-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-200">
               Get in touch
             </a>
             <a href={links.resume.href} target="_blank" rel="noopener noreferrer" className="px-2 py-3 text-sm font-semibold text-sky-200 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-indigo-200">

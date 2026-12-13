@@ -3,7 +3,7 @@ import { accentStyles } from '../lib/accents'
 import { Reveal } from './Reveal'
 import { Scribble } from './Scribble'
 
-type Props = { pitch: Pitch; accent: Accent; index: number }
+type Props = { pitch: Pitch; accent: Accent }
 
 function FigureCard({ figure }: { figure: Figure }) {
   return (
@@ -17,13 +17,12 @@ function FigureCard({ figure }: { figure: Figure }) {
 }
 
 /** A product case study with screenshots alongside the proposal. */
-export function PitchFeature({ pitch: p, accent, index }: Props) {
+export function PitchFeature({ pitch: p, accent }: Props) {
   const a = accentStyles[accent]
   const [lead, ...rest] = p.figures
-  const reverse = index % 2 === 1
 
   return (
-    <article className={`grid items-start gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 ${reverse ? 'lg:[&>*:first-child]:order-2' : ''}`}>
+    <article className="grid items-start gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
       <div className="relative mx-auto w-full max-w-xl lg:sticky lg:top-24 lg:max-w-none">
         {lead && (
           <Reveal from="rise">
@@ -37,7 +36,7 @@ export function PitchFeature({ pitch: p, accent, index }: Props) {
             </Reveal>
           ))}
         </div>
-        <Reveal from="rise" delay={700} className={`absolute ${reverse ? '-right-2 sm:-right-5' : '-left-2 sm:-left-5'} -top-5 z-10`}>
+        <Reveal from="rise" delay={700} className="absolute -left-2 -top-5 z-10 sm:-left-5">
           <span className="rounded-lg border border-indigo-300 bg-indigo-100 px-3 py-1 text-sm font-semibold text-indigo-900">
             {p.chip}
           </span>
@@ -45,11 +44,11 @@ export function PitchFeature({ pitch: p, accent, index }: Props) {
       </div>
 
       <div>
-        <Reveal from={reverse ? 'right' : 'left'}>
+        <Reveal from="left">
           <div className="relative inline-block">
             <span className={`font-mono text-sm font-semibold uppercase tracking-widest ${a.text}`}>{p.eyebrow}</span>
           </div>
-          <h3 className="font-display mt-4 text-3xl font-semibold leading-tight tracking-tight text-navy sm:text-4xl">{p.title}</h3>
+          <h2 className="font-display mt-4 text-3xl font-semibold leading-tight tracking-tight text-navy sm:text-4xl">{p.title}</h2>
           <p className="mt-2 text-base text-muted">{p.byline}</p>
           <p className="mt-4 text-lg leading-relaxed text-ink">{p.summary}</p>
         </Reveal>
@@ -60,9 +59,9 @@ export function PitchFeature({ pitch: p, accent, index }: Props) {
               <div
                 className="portfolio-card h-full p-5"
               >
-                <h4 className={`text-lg font-semibold leading-tight ${a.text}`}>
+                <h3 className={`text-lg font-semibold leading-tight ${a.text}`}>
                   {s.label}
-                </h4>
+                </h3>
                 <p className="mt-2 text-[15px] leading-7 text-ink">{s.text}</p>
               </div>
             </Reveal>
@@ -70,7 +69,7 @@ export function PitchFeature({ pitch: p, accent, index }: Props) {
         </div>
 
         <Reveal delay={100}>
-          <h4 className="font-hand mt-9 text-3xl font-bold text-navy">{p.featuresTitle}</h4>
+          <h3 className="font-hand mt-9 text-3xl font-bold text-navy">{p.featuresTitle}</h3>
         </Reveal>
         <ul className="mt-3 space-y-3">
           {p.features.map((f, i) => (

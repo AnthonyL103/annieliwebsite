@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EatClean · Meal planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#22392e;font:16px/1.5 "DM Sans",system-ui,sans-serif}header,main{max-width:940px;margin:auto;padding:22px clamp(18px,5vw,54px)}header{border-bottom:1px solid #bec6b8;display:flex;align-items:center;justify-content:space-between}.brand{font:bold 28px Georgia}.brand i{color:#c45935}small,.muted{color:#536457}h1,h2,h3{font-family:Georgia,serif;line-height:1.1;font-weight:500}h1{font-size:clamp(38px,7vw,66px);letter-spacing:-.055em;margin:12px 0}h2{font-size:32px}h3{font-size:24px;margin:5px 0}p{margin:10px 0 18px}section,article,details{background:#fffdf6;border:1px solid #d9dccf;padding:20px;border-radius:16px;margin:12px 0}summary{cursor:pointer;font-weight:bold}form{max-width:660px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}label{display:block}input,select,button{font:inherit}input[type=number],select{width:100%;border:1px solid #a8b7a6;border-radius:8px;padding:10px;background:white;color:inherit}button{border:1px solid #81947f;background:transparent;border-radius:24px;padding:8px 15px;color:inherit;cursor:pointer}button:hover{background:#e4eadc}button.primary,button[aria-pressed=true]{background:#284e39;color:white}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.chips label{border:1px solid #c9cfbf;padding:8px 12px;border-radius:24px;cursor:pointer}.chips label:has(:checked){background:#deebd7}.summary{background:#e6ebce}.eyebrow{font:700 12px/1.4 system-ui;letter-spacing:.12em;text-transform:uppercase;color:#63715f}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c46036;outline-offset:3px}article details{padding:0;border:0}dialog{width:min(470px,92vw);max-height:85vh;overflow:auto;border:1px solid #b1bdaa;background:#fffdf6;color:inherit;border-radius:18px;padding:24px}dialog::backdrop{background:#19342477}.check{padding:8px 0;border-bottom:1px solid #dde1d4}.check:has(:checked){text-decoration:line-through;color:#63715f}footer{margin:30px 0;font-size:13px;color:#566554}
+progress{width:100%;height:5px;accent-color:#46734c}fieldset{border:0;margin:0;padding:0}legend{font:24px Georgia;margin:15px 0 8px}input[type=text],textarea{width:100%;padding:12px;border:1px solid #a8b7a6;border-radius:8px;font:inherit}output{display:block;color:#813729;margin:12px 0}button:disabled{opacity:.5}dt{font-size:13px}dd{margin:0;font:bold 22px Georgia}.grid.stats{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}.calendar{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}.calendar article{margin:0}.calendar .today{background:#e6ebce;border:2px solid #284e39}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px 2px;border-bottom:1px solid #ddd}td:last-child,th:last-child{text-align:right}.switch{display:inline-flex;gap:4px}.shoprow{padding:8px 0;border-bottom:1px solid #dde1d4}.shoprow .check{border:0}.shoprow small{display:block;padding-left:24px}.shoprow a{color:#345b47;margin-left:24px}</style></head><body><header><span class="brand">Eat<i>Clean</i></span><small>Weekly meal planner</small></header><main id="app"></main><dialog id="modal"></dialog>
+<script>
+'use strict';
+const app=document.querySelector('main'), modal=document.querySelector('dialog');
+const groups={
+ Protein:['Chicken','Salmon','Lean beef','Turkey','Tofu','Eggs','Greek yogurt','Tuna'],
+ Carbs:['Brown rice','Quinoa','Sweet potato','Potato','Oats','Barley'],
+ Fats:['Avocado','Olive oil','Almonds','Pumpkin seeds','Peanuts','Sunflower seeds'],
+ Fiber:['Broccoli','Spinach','Carrots','Green peas','Kale','Green beans']
+};
+// Sample grams of protein, carbs, fat and fiber per 100 g, package weight and cents.
+const data={Chicken:[23,0,3,0,450,340],Salmon:[20,0,13,0,450,725],'Lean beef':[21,0,7,0,450,490],Turkey:[23,0,3,0,450,375],Tofu:[15,3,8,1,400,210],Eggs:[13,1,10,0,300,245],'Greek yogurt':[10,4,2,0,900,365],Tuna:[24,0,1,0,140,130],
+'Brown rice':[8,76,3,4,900,190],Quinoa:[14,64,6,7,450,310],'Sweet potato':[2,20,0,3,900,220],Potato:[2,17,0,2,900,180],Oats:[13,68,7,10,510,245],Barley:[10,74,1,15,450,150],
+Avocado:[2,9,15,7,300,270],'Olive oil':[0,0,100,0,250,340],Almonds:[21,22,50,13,225,285],'Pumpkin seeds':[30,11,49,6,225,250],Peanuts:[26,16,49,9,450,230],'Sunflower seeds':[21,20,51,9,450,270],
+Broccoli:[3,7,0,3,450,125],Spinach:[3,4,0,2,300,155],Carrots:[1,10,0,3,450,95],'Green peas':[5,14,0,5,450,135],Kale:[3,6,1,4,300,150],'Green beans':[2,7,0,3,450,120]};
+Object.assign(data,{
+ 'Egg whites':[11,1,0,0,450,245],Banana:[1,23,0,3,450,95],Chia:[17,42,31,34,200,230],
+ 'Cottage cheese':[12,4,3,0,450,210],'Corn tortillas':[6,45,3,6,350,165],
+ 'Pico de gallo':[1,6,0,2,300,185],'Pickled jalapeños':[1,4,0,2,200,150],
+ 'Bok choy':[2,2,0,1,450,155],Edamame:[12,9,5,5,450,195],
+ Honey:[0,82,0,0,225,210],Lime:[1,10,0,3,70,35]});
+groups.Protein.push('Egg whites','Cottage cheese','Edamame');
+groups.Carbs.push('Corn tortillas','Banana');groups.Fats.push('Chia');groups.Fiber.push('Bok choy','Edamame');
+Object.assign(data,{
+ Shrimp:[20,0,1,0,340,480],Chickpeas:[9,27,3,8,250,110],
+ 'Rice noodles':[6,80,1,1,400,210],'Whole wheat pasta':[14,71,3,9,450,165],
+ Walnuts:[15,14,65,7,200,260],Tahini:[17,21,54,9,225,285],
+ Zucchini:[1,3,0,1,450,130],Blueberries:[1,14,0,2,340,225]});
+groups.Protein.push('Shrimp','Chickpeas');groups.Carbs.push('Rice noodles','Whole wheat pasta');
+groups.Fats.push('Walnuts','Tahini');groups.Fiber.push('Zucchini','Blueberries');
+groups.Fiber=groups.Fiber.filter(f=>f!=='Edamame');
+groups['Other ingredients']=['Pico de gallo','Pickled jalapeños','Honey','Lime'];
+const allergens={Milk:['Greek yogurt','Cottage cheese'],Egg:['Eggs','Egg whites'],Fish:['Salmon','Tuna'],Shellfish:['Shrimp'],Soy:['Tofu','Edamame'],Wheat:['Whole wheat pasta'],Peanut:['Peanuts'],'Tree nuts':['Almonds','Walnuts'],Sesame:['Tahini'],Gluten:['Barley','Oats','Whole wheat pasta']};
+const aliases={dairy:'Milk',eggs:'Egg',soybean:'Soy',soybeans:'Soy',peanuts:'Peanut',nuts:'Tree nuts','tree nut':'Tree nuts',almond:'Almonds',carrot:'Carrots',pea:'Green peas',oat:'Oats',beef:'Lean beef',yogurt:'Greek yogurt',shrimp:'Shellfish'};
+const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], slots=['Breakfast','Lunch','Dinner'], shares=[.30,.34,.36];
+let s={step:0,age:25,height:165,weight:65,sex:-161,activity:1.55,goal:'Maintain',diet:'Moderate',common:[],custom:'',dislikes:[],budget:85,week:[],locked:[],checked:[],confirmed:false,day:0};
+try{const saved=JSON.parse(localStorage.getItem('eatclean-v1'));if(saved?.week?.length===21)s=saved}catch{}
+const save=()=>{try{localStorage.setItem('eatclean-v1',JSON.stringify(s))}catch{}};
+const money=n=>'$'+(n/100).toFixed(2),round=Math.round;
+function maintenance(){return round((10*s.weight+6.25*s.height-5*s.age+s.sex)*s.activity)}
+function targets(){const kcal=round(maintenance()*({Cut:.95,Maintain:1,Bulk:1.05}[s.goal])),carb={Low:.40,Moderate:.50,High:.60}[s.diet],protein=s.diet==='High'?.20:.25;return {kcal,grams:[kcal*protein/4,kcal*carb/4,kcal*(1-carb-protein)/9,kcal*.014]}}
+const stats=v=>'<dl class="grid stats">'+['Protein','Carbs','Fat','Fiber'].map((n,i)=>'<div><dt>'+n+'</dt><dd>'+round(v[i])+' g</dd></div>').join('')+'</dl>';
+function options(values,current){return values.map(([v,n])=>'<option value="'+v+'" '+(String(v)===String(current)?'selected':'')+'>'+n+'</option>').join('')}
+function number(k,n,min,max,value=s[k],step="any"){return '<label>'+n+'<input required type="number" step="'+step+'" name="'+k+'" value="'+value+'" min="'+min+'" max="'+max+'"></label>'}
+function checks(k,values,current){return '<div class="chips row">'+values.map(v=>'<label><input type="checkbox" name="'+k+'" value="'+v+'" '+(current.includes(v)?'checked':'')+'> '+v+'</label>').join('')+'</div>'}
+function exclusion(){let blocked=new Set,unknown=[];for(const raw of [...s.common,...s.custom.split(/[,;\n]/)].map(x=>x.trim()).filter(Boolean)){const k=raw.toLowerCase(),match=aliases[k]||[...Object.keys(allergens),...Object.keys(data)].find(x=>x.toLowerCase()===k);if(match in allergens)allergens[match].forEach(x=>blocked.add(x));else if(match in data)blocked.add(match);else unknown.push(raw)}return {blocked,unknown}}
+function survey(){const stage=s.step,t=targets();const title=['Your starting point.','Choose your goal.','Choose your carb level.','Your daily targets.','What should we exclude?','Any foods you dislike?','Set your weekly budget.'][stage];
+const content=[
+()=>'<div class="grid">'+number('age','Age (years)',18,100)+number('feet','Height (feet)',2,8,Math.floor(Math.round(s.height/2.54)/12),1)+number('inches','Height (inches)',0,11,Math.round(s.height/2.54)%12,1)+number('lbs','Weight (lbs)',44,660,Math.round(s.weight/0.45359237*10)/10)+'<label>Biological sex<select name="sex">'+options([[-161,'Female'],[5,'Male']],s.sex)+'</select></label></div><p><label>Activity level<select name="activity">'+options([[1.2,'Sedentary (office job)'],[1.375,'Light Exercise (1–2 days/week)'],[1.55,'Moderate Exercise (3–5 days/week)'],[1.725,'Heavy Exercise (6–7 days/week)'],[1.9,'Athlete (2x per day)']],s.activity)+'</select></label></p>',
+()=>'<div class="eyebrow">Estimated maintenance</div><h2>'+maintenance()+' kcal/day</h2><label>What’s your goal?<select name="goal">'+options([['Cut','Cut · lose weight'],['Maintain','Maintain weight'],['Bulk','Bulk · gain weight']],s.goal)+'</select></label>',
+()=>'<p>Choose the balance you prefer for your '+s.goal.toLowerCase()+' plan.</p><label>Carbohydrate preference<select name="diet">'+options([['Low','Low · 40% of calories'],['Moderate','Moderate · 50%'],['High','High · 60%']],s.diet)+'</select></label>',
+()=>'<div class="eyebrow">'+s.goal+' · '+s.diet+' carb</div><h2>'+t.kcal+' kcal/day</h2>'+stats(t.grams)+'<small>Prototype estimates for adults. Meals show their actual totals alongside these approximate goals.</small>',
+()=>checks('common',Object.keys(allergens),s.common)+'<p><label>Additional allergies or ingredients to exclude<textarea name="custom" placeholder="Separate ingredients with commas"></textarea></label></p><small>Check individual product labels for allergens and cross-contact.</small>',
+()=>Object.entries(groups).map(([g,foods])=>'<fieldset><legend>'+g+'</legend>'+checks(g,foods.filter(f=>!exclusion().blocked.has(f)),s.dislikes||[])+'</fieldset>').join(''),
+()=>storeSelect()+number('budget','Weekly groceries for one person ($)',1,2000)+'<p class="muted">Your estimate includes full packages at sample prices.</p>'][stage]();
+app.innerHTML='<div class="eyebrow">Meal planner · '+(stage+1)+' of 7</div><progress value="'+(stage+1)+'" max="7"></progress><h1>'+title+'</h1>'+(stage===5?'<p>Tap anything you want left out. Everything else is available for your meals. You can continue without selecting anything.</p>':'')+'<form><section>'+content+'</section><output role="status"></output><div class="row">'+(stage?'<button type="button" onclick="s.step--;survey()">Back</button>':'')+'<button class="primary">'+(stage===6?'Generate my week':'Continue')+'</button></div></form>';const form=app.querySelector('form');if(stage===4)form.elements.custom.value=s.custom;
+form.onsubmit=e=>{e.preventDefault();const d=new FormData(form),error=msg=>form.querySelector('output').textContent=msg;
+if(stage===0){for(const k of ['age','sex','activity'])s[k]=Number(d.get(k));s.height=(12*Number(d.get('feet'))+Number(d.get('inches')))*2.54;s.weight=Number(d.get('lbs'))*0.45359237;}
+if(stage===1)s.goal=d.get('goal');if(stage===2)s.diet=d.get('diet');
+if(stage===4){s.common=d.getAll('common');s.custom=d.get('custom');const {blocked,unknown}=exclusion();if(unknown.length)return error('Cannot verify this entry against the demo ingredients: '+unknown.join(', ')+'. Use a listed ingredient or common allergen to continue.');}
+if(stage===5)s.dislikes=Object.keys(groups).flatMap(g=>d.getAll(g));
+if(stage===6){s.store=d.get('store')||'';s.budget=+d.get('budget');if(!build())return error('No sample week fits this budget and selection. Try another budget or return to food choices.');save();return meals()}
+s.step++;survey();window.scrollTo(0,0)}}
+function nutrition(meal){return [0,1,2,3].map(i=>meal.food.reduce((v,f,j)=>v+meal.g[j]*data[f][i]/100,0))}
+// Each recipe is one coherent serving. Scale it as a unit to preserve its flavor balance.
+const cookbook=[
+ ['Warm blueberry chia oats',0,{Oats:55,Blueberries:90,Chia:8,Walnuts:18},'Simmer oats and chia with water until creamy. Warm the berries separately until juicy, spoon over the oats and scatter toasted walnuts on top.'],
+ ['Banana cream protein oats',0,{'Oats':55,'Egg whites':100,'Banana':85,'Greek yogurt':75,'Chia':8},'Mash half the banana into simmering oats. Slowly stir in egg whites and cook through, stirring until creamy. Finish with cold yogurt, banana coins and chia.'],
+ ['Honey banana crunch parfait',0,{'Greek yogurt':190,'Banana':90,'Oats':30,'Almonds':15,'Honey':6},'Dry-toast the oats and chopped almonds until fragrant. Layer yogurt with sliced banana, the crunchy topping and a thin drizzle of honey.'],
+ ['Crispy potato breakfast tacos',0,{'Eggs':100,'Potato':100,'Corn tortillas':50,'Pico de gallo':35,'Olive oil':4},'Dice the potato small and crisp it in oil. Softly scramble the eggs, warm the tortillas in the same pan, then fill with eggs, crispy potatoes and pico.'],
+ ['Banana oat pancakes',0,{'Eggs':90,'Banana':90,'Oats':55,'Cottage cheese':80,'Olive oil':3},'Blend the oats, eggs, cottage cheese and half the banana. Pan-cook small pancakes in a lightly oiled skillet until set. Top with the remaining sliced banana.'],
+ ['Sweet potato & avocado breakfast hash',0,{'Sweet potato':160,'Eggs':100,'Avocado':45,'Pico de gallo':30},'Roast diced sweet potato until browned. Top with scrambled eggs, avocado slices and cold pico.'],
+ ['Peanut butter banana overnight oats',0,{'Oats':55,'Peanuts':18,'Banana':100,'Chia':8},'Blend peanuts into a paste. Mash the banana, stir in oats, chia and enough water to loosen, then refrigerate overnight. Swirl the peanut butter through before eating.'],
+ ['Crispy chicken tacos with jalapeño crema',1,{'Chicken':125,'Corn tortillas':75,'Greek yogurt':30,'Pickled jalapeños':12,'Pico de gallo':45,'Olive oil':5},'Sear thin strips of chicken in oil until cooked through. Stir chopped pickled jalapeños and a splash of their brine into yogurt. Toast the tortillas, then add chicken, pico and crema.'],
+ ['Loaded sweet potato taco boats',1,{'Sweet potato':230,'Lean beef':110,'Cottage cheese':55,'Pico de gallo':40,'Pickled jalapeños':10},'Roast the split sweet potato cut-side down. Brown the beef and stir in a spoonful of pico. Fluff the center of the potato and pile on the beef, cottage cheese, remaining pico and jalapeños.'],
+ ['Crispy tofu & bok choy rice skillet',1,{'Tofu':145,'Bok choy':100,'Brown rice':55,'Edamame':55,'Olive oil':6,'Lime':12},'Cook the rice and edamame. Pat tofu dry, tear into pieces and brown in oil. Sear bok choy cut-side down, then toss with rice and edamame. Squeeze lime over the crispy tofu just before serving.'],
+ ['Honey-lime salmon rice bowl',1,{'Salmon':125,'Brown rice':60,'Broccoli':100,'Honey':8,'Lime':15},'Cook rice and roast broccoli. Brush salmon with honey and lime juice, roast until cooked through, then flake over rice with the browned broccoli.'],
+ ['Avocado tuna tostadas',1,{'Tuna':105,'Corn tortillas':75,'Avocado':55,'Pico de gallo':45,'Lime':12},'Bake tortillas until crisp. Mash avocado with lime, spread onto the warm tostadas and top with drained tuna and pico.'],
+ ['Chicken & avocado burrito bowl',1,{'Chicken':125,'Brown rice':60,'Avocado':45,'Pico de gallo':50,'Lime':15},'Cook the rice and finish with lime juice. Grill or pan-cook sliced chicken until cooked through. Serve over rice with diced avocado and plenty of pico.'],
+ ['Turkey taco-stuffed potatoes',1,{'Turkey':125,'Potato':230,'Greek yogurt':40,'Pico de gallo':55,'Olive oil':5},'Bake the potato until fluffy inside. Brown turkey in oil and fold in half the pico. Split the potato and spoon in the filling, cool yogurt and remaining pico.'],
+ ['Crispy broccoli & peanut quinoa',1,{'Quinoa':60,'Broccoli':120,'Edamame':100,'Peanuts':22,'Lime':15},'Roast broccoli until the edges brown. Cook quinoa and edamame. Crush half the peanuts with lime juice and a little warm water for a dressing. Toss together and finish with the remaining peanuts.'],
+ ['Jalapeño egg fried rice',1,{'Eggs':110,'Brown rice':65,'Carrots':65,'Green peas':55,'Pickled jalapeños':12,'Olive oil':5},'Cook rice. Sauté diced carrots and peas in oil, push to one side and scramble the eggs. Fold in rice and chopped jalapeños, then let the bottom crisp briefly.'],
+ ['Blueberry walnut overnight oats',0,{Oats:50,'Greek yogurt':150,Blueberries:75,Walnuts:16,Chia:6},'Stir oats, yogurt and chia together with enough water to loosen. Fold in blueberries and refrigerate overnight. Top with chopped walnuts just before eating.'],
+ ['Lime shrimp rice noodles',1,{Shrimp:130,'Rice noodles':65,Zucchini:100,Lime:15,'Olive oil':6},'Cook noodles and drain. Brown sliced zucchini in oil, then sauté shrimp until opaque. Toss with noodles, lime juice and a splash of noodle water.'],
+ ['Lime tahini chickpea bowl',1,{Chickpeas:160,Quinoa:45,Carrots:90,Tahini:15,Lime:18},'Roast thinly sliced carrots and drained chickpeas. Serve over cooked quinoa. Whisk tahini with lime juice and water until pourable and drizzle over the top.'],
+ ['Walnut zucchini pasta',1,{'Whole wheat pasta':75,Zucchini:110,Walnuts:15,'Cottage cheese':95,'Olive oil':5},'Cook the pasta and reserve some cooking water. Brown zucchini in oil. Blend cottage cheese with warm pasta water until smooth. Toss with the pasta and zucchini off the heat and finish with toasted walnuts.']
+];
+function candidates(slot){
+ const blocked=new Set([...exclusion().blocked,...(s.dislikes||[])]);
+ return cookbook.filter(([,kind,items])=>kind===Math.min(1,slot)&&Object.keys(items).every(f=>!blocked.has(f))).map(([title,,items,steps])=>{
+ const food=Object.keys(items),base={food,g:Object.values(items)},n=nutrition(base);
+ const factor=targets().kcal*shares[slot]/(4*n[0]+4*n[1]+9*n[2]);
+ const meal={title,steps,food,g:base.g.map(v=>Math.max(1,round(v*factor)))};
+ const macros=nutrition(meal),goals=targets().grams;
+ meal.score=-macros.reduce((sum,v,i)=>sum+Math.min(2,Math.abs(v/(goals[i]*shares[slot])-1)),0)/10;
+ return meal}).sort((a,b)=>b.score-a.score)
+}
+function basket(week){let b={};week.forEach(m=>m.food.forEach((f,i)=>b[f]=(b[f]||0)+m.g[i]));return b}
+const stores={'':'General shopping list',sprouts:'Sprouts',whole:'Whole Foods Market',tj:'Trader Joe’s'};
+const products={
+ sprouts:{
+ Avocado:['Organic Medium Avocado Bag','bag','5 avocados',675,'https://shop.sprouts.com/store/sprouts/products/23192396-organic-avocado-bag-5-ct'],
+ Oats:['Sprouts Old Fashioned Rolled Oats','container','18 oz',510,'https://shop.sprouts.com/store/sprouts/products/17855844-sprouts-old-fashioned-rolled-oats-18-oz']},
+ whole:{
+ Avocado:['365 Organic Hass Avocado Bag','bag','4 avocados',540,'https://www.wholefoodsmarket.com/grocery/product/365-by-whole-foods-market-avocado-hass-organic-4-count-b07fycb4wx'],
+ Oats:['365 Organic Old Fashioned Rolled Oats','container','18 oz',510,'https://www.wholefoodsmarket.com/365-Everyday-Value-Old-Fashioned-Rolled/dp/B07NSS4R6R']},
+ tj:{
+ Avocado:['Teeny Tiny Avocados','bag','6 small avocados',450,'https://www.traderjoes.com/home/products/pdp/teeny-tiny-avocados-075444'],
+ Oats:['Oven Toasted Old Fashioned Organic Oats','container','18 oz',510,'https://www.traderjoes.com/home/products/pdp/oven-toasted-old-fashioned-organic-oats-004856']}
+};
+const packaging={Eggs:['carton','6 large eggs'],Lime:['lime','medium'],Banana:['bunch','about 4 bananas'],Avocado:['bag','about 2 medium avocados'],
+ 'Olive oil':['bottle'],Honey:['bottle'],Tahini:['jar'],'Pickled jalapeños':['jar'],'Greek yogurt':['tub'],'Cottage cheese':['tub'],'Pico de gallo':['tub'],'Egg whites':['carton'],Tuna:['can'],Chickpeas:['can','about 9 oz drained'],Tofu:['block'],Chicken:['tray'],Salmon:['tray'],'Lean beef':['tray'],Turkey:['tray'],'Corn tortillas':['pack'],Blueberries:['carton'],'Rice noodles':['pack'],'Whole wheat pasta':['box']};
+function item(f,g){
+ const product=products[s.store]?.[f],size=product?.[3]||data[f][4],price=round(data[f][5]*size/data[f][4]);
+ const [unit,detail]=packaging[f]||['bag'];
+ return {f,title:product?.[0]||f,unit:product?.[1]||unit,detail:product?.[2]||detail||('about '+(size>=440?(size/453.592).toFixed(1).replace(/\.0$/,'')+' lb':round(size/28.35)+' oz')),url:product?.[4],count:Math.ceil(g/size),price};
+}
+function storeSelect(){return '<label>Grocery store<select name="store">'+options(Object.entries(stores),s.store||'')+'</select></label>'}
+const bill=b=>Object.entries(b).reduce((v,[f,g])=>{const row=item(f,g);return v+row.count*row.price},0);
+function solve(matrix,rhs){
+ const a=matrix.map((r,i)=>[...r,rhs[i]]);
+ for(let col=0;col<4;col++){
+  let pivot=col;
+  for(let r=col+1;r<4;r++)if(Math.abs(a[r][col])>Math.abs(a[pivot][col]))pivot=r;
+  [a[col],a[pivot]]=[a[pivot],a[col]];
+  if(Math.abs(a[col][col])<1e-10)return null;
+  const scale=a[col][col];for(let k=col;k<=4;k++)a[col][k]/=scale;
+  for(let r=0;r<4;r++)if(r!==col){const v=a[r][col];for(let k=col;k<=4;k++)a[r][k]-=v*a[col][k]}
+ }
+ return a.map(row=>row[4])
+}
+function balance(trio,fixed=[]){
+ const result=trio.map(m=>({...m,g:[...m.g]})),goal=targets(),want=goal.grams;
+ const variables=[];
+ result.forEach((m,i)=>m.food.forEach((f,j)=>{if(!fixed.includes(i))variables.push({m,j,base:m.g[j],v:data[f].slice(0,4).map(x=>x*m.g[j]/100)})}));
+ let free=variables;
+ for(let pass=0;pass<=variables.length;pass++){
+  const total=result.map(nutrition).reduce((a,b)=>a.map((x,i)=>x+b[i]));
+  const residual=want.map((x,i)=>x-total[i]);
+  if(total.every((x,i)=>round(x)===round(want[i]))&&Math.abs(round(total[0]*4+total[1]*4+total[2]*9)-goal.kcal)<=3)return result;
+  const gram=want.map((_,i)=>want.map((_,j)=>free.reduce((n,c)=>n+c.v[i]*c.v[j],0)+(i===j?.000001:0)));
+  const dual=solve(gram,residual);if(!dual||!free.length)return null;
+  const clipped=[];
+  for(const c of free){const delta=c.v.reduce((n,v,i)=>n+v*dual[i],0);
+   const proposed=c.m.g[c.j]+c.base*delta, bounded=Math.max(c.base*.4,Math.min(c.base*2,proposed));
+   c.m.g[c.j]=round(bounded*10)/10;if(bounded!==proposed)clipped.push(c)}
+  free=free.filter(c=>!clipped.includes(c));
+ }
+ return null
+}
+function weekStart(now=new Date()){const d=new Date(now);d.setHours(12,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return [d.getFullYear(),d.getMonth()+1,d.getDate()]}
+function build(){
+ const pools=slots.map((_,i)=>candidates(i)),limit=round(s.budget*100),available=[];
+ let best=null,lowest=Infinity;
+ for(const breakfast of pools[0])for(const lunch of pools[1])for(const dinner of pools[2]){
+  const day=balance([breakfast,lunch,dinner]);if(!day)continue;available.push(day);
+  const repeated=Array.from({length:7},()=>day).flat(),cost=bill(basket(repeated));
+  if(cost<=limit&&cost<lowest){best=repeated;lowest=cost}
+ }
+ if(!best)return false;
+ const used=new Map();
+ for(let d=0;d<7;d++){
+  let high=-Infinity,chosen=best.slice(d*3,d*3+3);
+  for(const day of available){
+   const rank=day.reduce((v,m)=>v-(used.get(m.title)||0)+m.score,0)-(day[1].title===day[2].title?2:0);
+   if(rank<=high)continue;
+   const copy=best.slice();copy.splice(d*3,3,...day);
+   if(bill(basket(copy))<=limit){high=rank;chosen=day}
+  }
+  best.splice(d*3,3,...chosen);chosen.forEach(m=>used.set(m.title,1+(used.get(m.title)||0)))
+ }
+ s.week=best;s.locked=[];s.checked=[];s.confirmed=false;s.finalized=false;s.balanced=true;s.start=weekStart();s.day=0;return true
+}
+const name=m=>m.title||m.food.slice(0,2).join(' & ')+' bowl';
+function method(m){return m.steps||'Use the listed portions to prepare this saved bowl.'}
+function upgrade(){if(build()){save();meals()}else dialog('<p>No recipe week fits the current budget and exclusions. Try changing your budget.</p>')}
+function tabs(){return '<nav class="row"><button onclick="meals()">Weekly meals</button><button class="primary" onclick="groceries()">See grocery list</button>'+(s.finalized?'<button onclick="calendar()">Week calendar</button>':'')+'</nav>'}
+function meals(){const i=s.day*3,ms=s.week.slice(i,i+3),sum=ms.map(nutrition).reduce((a,b)=>a.map((x,j)=>x+b[j])),t=targets();
+app.innerHTML=(s.confirmed?tabs():'')+(!s.balanced?'<p><button onclick="upgrade()">Recalculate this week to match daily targets</button></p>':'')+'<h1>'+ (s.confirmed?'Your confirmed week.':'Review your week.')+'</h1><section class="summary"><div class="eyebrow">Weekly groceries</div><h2>'+money(bill(basket(s.week)))+' of '+money(round(s.budget*100))+'</h2><div class="row"><button onclick="changeBudget()">Change budget</button><button onclick="s.step=5;survey()">Edit food preferences</button></div></section><nav class="row">'+days.map((d,j)=>'<button aria-pressed="'+(j===s.day)+'" onclick="s.day='+j+';save();meals()">'+d.slice(0,3)+'</button>').join('')+'</nav><h2>'+days[s.day]+'</h2><section><b>'+round(sum[0]*4+sum[1]*4+sum[2]*9)+' / '+t.kcal+' kcal</b>'+stats(sum)+'<small>Daily targets: '+t.grams.map((x,j)=>round(x)+' g '+['protein','carbs','fat','fiber'][j]).join(' · ')+'</small></section>'+ms.map((m,j)=>'<article><div class="eyebrow">'+slots[j]+'</div><h3>'+name(m)+'</h3><p>With '+m.food.filter(f=>!name(m).toLowerCase().includes(f.toLowerCase())).join(', ').toLowerCase()+'</p><details><summary>Recipe and portions</summary><p>'+m.food.map((f,k)=>m.g[k]+' g '+f.toLowerCase()).join(' · ')+'</p>'+method(m)+'</details>'+(!s.confirmed?'<div class="row"><button aria-pressed="'+s.locked.includes(i+j)+'" onclick="keep('+(i+j)+')">'+(s.locked.includes(i+j)?'✓ Kept':'Keep')+'</button><button '+(s.locked.includes(i+j)?'disabled':'')+' onclick="swap('+(i+j)+')">Swap</button></div>':'')+'</article>').join('')+'<button class="primary" onclick="confirmMeals()">'+(s.confirmed?'Edit meals':'Confirm this week')+'</button>'}
+function confirmMeals(){if(!s.balanced&&!build()){dialog('<p>No matching week fits these targets and budget. Adjust your budget or preferences to try again.</p>');return}
+ s.confirmed=!s.confirmed;s.finalized=false;save();meals();window.scrollTo(0,0)}
+function keep(i){s.locked=s.locked.includes(i)?s.locked.filter(x=>x!==i):[...s.locked,i];save();meals()}
+function dialog(html){modal.innerHTML=html+'<p><button onclick="modal.close()">Cancel</button></p>';modal.showModal()}
+function swap(i){const seen=new Set([s.week[i].food.join('|')]),opts=[];
+for(const m of candidates(i%3)){const key=m.food.join('|');if(seen.has(key))continue;seen.add(key);const offset=i-i%3,di=s.week.slice(offset,offset+3);di[i%3]=m;
+ const matched=balance(di,[0,1,2].filter(j=>s.locked.includes(j+offset)));if(!matched)continue;
+ const w=s.week.slice();w.splice(offset,3,...matched);const cost=bill(basket(w));if(cost<=round(s.budget*100))opts.push({m:matched[i%3],matched,cost});if(opts.length===4)break}
+dialog('<h2>Swap '+slots[i%3].toLowerCase()+'.</h2><p>Unlocked portions for this day adjust to keep your daily totals on target.</p>'+ (opts.map(({m,cost},j)=>'<article><h3>'+name(m)+'</h3><p>'+m.food.slice(2).join(' + ')+' · '+money(cost)+' for the week</p><button data-pick="'+j+'">Choose meal</button></article>').join('')||'<p>No alternate matching your current budget was found. Try changing the budget.</p>'));modal.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{s.week.splice(i-i%3,3,...opts[b.dataset.pick].matched);s.checked=[];save();modal.close();meals()})}
+function changeBudget(){dialog('<h2>Weekly budget</h2><form>'+number('budget','New budget ($)',1,2000)+'<p>If your current week costs more, EatClean can rebuild it. Rebuilding clears kept meals and returns the week to review.</p><button class="primary">Apply budget</button><output></output></form>');const form=modal.querySelector('form');form.onsubmit=e=>{e.preventDefault();const old=s.budget;s.budget=+form.elements.budget.value;if(round(s.budget*100)<bill(basket(s.week))&&!build()){s.budget=old;form.querySelector('output').textContent='Could not fit a week within that budget. Your plan is saved.';return}save();modal.close();meals()}}
+function calendar(){
+ const [y,m,d]=s.start||weekStart(),dates=days.map((_,i)=>new Date(y,m-1,d+i,12)),now=new Date();
+ const label=date=>date.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ app.innerHTML=tabs()+'<h1>Your week.</h1><h2>'+label(dates[0])+' – '+label(dates[6])+', '+dates[6].getFullYear()+'</h2><div class="calendar">'+dates.map((date,i)=>{
+ const today=date.toDateString()===now.toDateString();return '<article '+(today?'class="today" aria-current="date"':'')+'><h3>'+days[i]+'</h3><b>'+label(date)+(today?' · Today':'')+'</b>'+s.week.slice(i*3,i*3+3).map((meal,j)=>'<p><span class="eyebrow">'+slots[j]+'</span><br>'+name(meal)+'</p>').join('')+'<button onclick="s.day='+i+';meals()">View portions</button></article>'
+ }).join('')+'</div>';window.scrollTo(0,0)
+}
+function groceries(panel='buy'){
+ const buying=panel==='buy',basketTotals=basket(s.week),total=bill(basketTotals);
+ const rows=Object.entries(basketTotals).sort().map(([f,g])=>item(f,g));
+ const list=rows.map(r=>'<div class="shoprow"><label class="check"><input type="checkbox" value="'+r.f+'" '+(s.checked.includes(r.f)?'checked':'')+'> <b>'+r.count+' '+r.unit+(r.count>1?'s':'')+'</b> · '+r.title+'<small> '+r.detail+(r.count>1?' each':'')+'</small></label>'+(r.url?'<a href="'+r.url+'" target="_blank" rel="noopener noreferrer">View product ↗</a>':'')+'</div>').join('');
+ const costs='<table><thead><tr><th>Item</th><th>Qty × estimate</th><th>Subtotal</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r.title+'</td><td>'+r.count+' × '+money(r.price)+'</td><td>'+money(r.count*r.price)+'</td></tr>').join('')+'</tbody></table><p><b>Estimated total '+money(total)+'</b> of '+money(round(s.budget*100))+' budget</p>';
+ app.innerHTML=tabs()+'<h1>Your grocery list.</h1>'+storeSelect()+'<p class="muted">Linked items have retailer product pages. Other items use typical packages. Prices and produce yields are estimates.</p><div class="switch"><button aria-pressed="'+buying+'" onclick="groceries()">What to buy</button><button aria-pressed="'+!buying+'" onclick="groceries(&quot;cost&quot;)">Cost breakdown</button></div><section aria-label="'+(buying?'What to buy':'Cost breakdown')+'">'+(buying?list:costs)+'</section><button class="primary" onclick="s.finalized=true;save();calendar()">'+(s.finalized?'View week calendar':'Confirm groceries & view week')+'</button>';
+ app.querySelector('[name=store]').onchange=e=>{const old=s.store;s.store=e.target.value;if(bill(basketTotals)>round(s.budget*100)){s.store=old;e.target.value=old||'';dialog('<p>These package sizes would put this week over budget. Adjust your budget on the meal plan to use this store.</p>');return}save();groceries(panel)};
+ app.querySelectorAll('input[type=checkbox]').forEach(b=>b.onchange=()=>{s.checked=b.checked?[...s.checked,b.value]:s.checked.filter(x=>x!==b.value);save()})
+}
+if(s.week.length===21){if(!s.balanced){s.confirmed=false;s.finalized=false}if(s.finalized)calendar();else meals()}else survey();
+</script></body></html>
