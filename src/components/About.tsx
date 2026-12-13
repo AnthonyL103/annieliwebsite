@@ -1,3 +1,4 @@
+import portrait from '../assets/photos/annie-portrait.jpg'
 import { photos } from '../data/photos'
 import { profile } from '../data/profile'
 import { Polaroid } from './Polaroid'
@@ -47,15 +48,15 @@ export function About() {
               </div>
               <h3 className="font-display mt-3 text-2xl font-semibold text-navy">{profile.school}</h3>
               <p className="text-sm font-bold text-muted">{profile.degree}</p>
-              <p className="mt-2 text-sm text-muted">EMT certification course completed through UCSB PACE · CPR certified</p>
+              <p className="mt-2 text-xs leading-relaxed text-muted">Product Management | Software Development | AI &amp; Technology | Biological Science</p>
               <Scribble variant="underline" delay={600} className="mt-1 h-3 w-48 text-gold" />
               <div className="mt-4 flex flex-wrap gap-2">
-                {coursework.map((c) => (
+                {coursework.map((course) => (
                   <span
-                    key={c}
+                    key={course}
                     className={`rounded-sm border border-navy/20 bg-sea-soft px-2.5 py-1 text-xs font-bold text-navy`}
                   >
-                    {c}
+                    {course}
                   </span>
                 ))}
               </div>
@@ -75,7 +76,7 @@ export function About() {
             />
           </Reveal>
           <Reveal from="rise" delay={450} className="absolute -bottom-12 -right-3 w-[34%] sm:-right-10">
-            <Polaroid src={photos.annieDinner} alt="Annie at a patio dinner" ratio="aspect-square" pos="50% 30%" />
+            <Polaroid src={portrait} alt="Portrait of Annie Li at dusk" ratio="aspect-square" pos="50% 20%" />
           </Reveal>
         </div>
       </div>
