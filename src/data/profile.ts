@@ -40,9 +40,8 @@ export const links = {
 export const nav = [
   { id: 'top', label: 'Home' },
   { id: 'projects', label: 'Technical Projects' },
-  { id: 'work', label: 'Professional Experience' },
+  { id: 'experience', label: 'Experience' },
   { id: 'strengths', label: 'Skills & Strengths' },
-  { id: 'service', label: 'Community Contributions' },
   { id: 'life', label: 'Outside of Work' },
   { id: 'contact', label: 'Contact' },
 ] as const

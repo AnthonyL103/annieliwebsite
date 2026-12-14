@@ -1,64 +1,51 @@
-import { links } from '../data/profile'
-import { strengths } from '../data/strengths'
-import { Mark } from './Mark'
+import { capabilities, strengths } from '../data/strengths'
 import { Reveal } from './Reveal'
-import { SectionTitle } from './SectionTitle'
 
 export function Strengths() {
   return (
-    <section id="strengths" className="portfolio-section relative pb-28 pt-24">
-      <div className="mx-auto max-w-6xl px-6 sm:px-10">
-        <SectionTitle
-          eyebrow="Strengths"
-          accent="sea"
-          title={
-            <>
-              What makes me a <Mark delay={500}>strong candidate</Mark>
-            </>
-          }
-          subtitle="How I work with people, solve problems, and make things."
-        />
-
-        <div className="mt-10 flex flex-col gap-5 rounded-2xl border border-indigo-300/40 bg-linear-to-br from-slate-950 to-indigo-950 p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div>
-            <h3 className="text-xl font-bold">Why I’m moving from healthcare into tech</h3>
-            <p className="mt-2 max-w-lg text-sm leading-relaxed text-slate-300">
-              How working in a women’s health practice led me to design my first product pitch.
+    <div className="portfolio-section px-5 pb-16 pt-8 sm:px-8 sm:pt-12">
+      <div className="mx-auto max-w-6xl">
+        <Reveal>
+          <header className="technical-projects-header workflow-hero relative isolate overflow-hidden rounded-3xl border border-slate-700 bg-[#131d2e] p-6 text-white sm:p-10">
+            <div className="workflow-circuit" aria-hidden="true"><span /><span /><span /></div>
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">Skills &amp; Strengths</h1>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+              How I combine product discovery, UX/UI craft, rapid AI-assisted prototyping, and healthcare operations to turn messy workflows into intuitive software.
             </p>
+          </header>
+        </Reveal>
+        <section id="skills" aria-labelledby="capabilities-title" className="mt-8 scroll-mt-32">
+          <h2 id="capabilities-title" className="mb-4 border-b border-slate-400/45 pb-2 text-2xl font-bold tracking-tight text-navy sm:text-3xl">Capabilities &amp; Stack</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {capabilities.map(({ title, tags, copy }) => (
+              <Reveal key={title}>
+                <article className="h-full rounded-2xl border border-slate-300 bg-white/90 p-5 sm:p-6">
+                  <h3 className="text-xl font-bold leading-tight text-navy">{title}</h3>
+                  <ul aria-label="Skill tags" className="mt-3 flex flex-wrap gap-1.5">
+                    {tags.map((tag) => (
+                      <li key={tag} className="max-w-full rounded-md border border-sky-900/20 bg-sky-50 px-2 py-1 font-mono text-[13px] font-semibold leading-snug text-slate-800">{tag}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 border-t border-slate-200 pt-4 leading-relaxed text-ink">{copy}</p>
+                </article>
+              </Reveal>
+            ))}
           </div>
-          <a
-            href={links.personalLetter.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="self-start rounded-lg bg-indigo-200 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-200 sm:self-auto"
-          >
-            Read my personal letter
-          </a>
-        </div>
-
-        <article className="mt-8 flex flex-col gap-5 rounded-2xl border border-emerald-800/20 bg-[#ddeddb] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div>
-            <h3 className="text-2xl font-extrabold tracking-tight text-emerald-950">From Idea to Prototype</h3>
-            <p className="mt-3 max-w-3xl leading-relaxed text-ink">
-              EatClean started with friends asking what I ate. I turned that question into a working meal planner by mapping the user flow, building it with HTML, CSS, and JavaScript, and designing a mobile prototype in Figma Make. At the clinic, one repetitive task led me to mock up a faster way to send patient portal invitations in Tebra. I take small problems seriously enough to build something people can see, try, or give feedback on.
-            </p>
+        </section>
+        <section aria-labelledby="core-strengths-title" className="mt-8">
+          <h2 id="core-strengths-title" className="mb-4 border-b border-slate-400/45 pb-2 text-2xl font-bold tracking-tight text-navy sm:text-3xl">Core Strengths</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {strengths.map(({ title, copy }) => (
+              <Reveal key={title}>
+                <article className="h-full rounded-2xl border border-slate-300 bg-slate-50 p-5">
+                  <h3 className="text-lg font-bold leading-snug text-navy">{title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink">{copy}</p>
+                </article>
+              </Reveal>
+            ))}
           </div>
-          <a href="#/projects" className="shrink-0 self-start rounded-full bg-emerald-950 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800 sm:self-auto">
-            See my projects <span aria-hidden="true">→</span>
-          </a>
-        </article>
-
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          {strengths.map((strength, index) => (
-            <Reveal key={strength.id} from="rise" delay={index * 110}>
-              <article className="portfolio-card h-full p-7">
-                <h3 className="font-display text-xl font-semibold leading-snug text-navy">{strength.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-ink">{strength.text}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        </section>
       </div>
-    </section>
+    </div>
   )
 }

@@ -83,6 +83,16 @@ export function PitchFeature({ pitch, subpage }: { pitch: Pitch; subpage: string
               ))}
             </ol>
           </section>
+          {pitch.impact && (
+            <aside aria-labelledby="clinic-impact" className="rounded-2xl border border-sky-900/25 bg-sky-50 p-5 sm:p-7">
+              <h2 id="clinic-impact" className="text-2xl font-bold tracking-tight text-navy">Significance &amp; Clinic Impact</h2>
+              <div className="mt-3 max-w-3xl space-y-3 leading-relaxed text-ink">
+                {pitch.impact.map(({ label, text }) => (
+                  <p key={label}><strong>{label}:</strong> {formatCopy(text)}</p>
+                ))}
+              </div>
+            </aside>
+          )}
         </>
       ) : (
         <>
@@ -98,6 +108,17 @@ export function PitchFeature({ pitch, subpage }: { pitch: Pitch; subpage: string
             </dl>
           </section>
           <section className="rounded-2xl border border-slate-300 bg-white/90 p-5 sm:p-7">
+            {pitch.testing && (
+              <div className="mb-6 border-b border-slate-200 pb-6">
+                <h2 className="text-2xl font-bold tracking-tight text-navy">How I’d Test It</h2>
+                <p className="mt-3 max-w-3xl leading-relaxed text-ink">{formatCopy(pitch.testing.intro)}</p>
+                <ol className="mt-4 list-decimal space-y-2 rounded-xl border border-slate-200 bg-slate-50 py-4 pl-9 pr-4 leading-relaxed text-ink marker:font-mono marker:text-sky-900">
+                  {pitch.testing.cases.map(({ label, text }) => (
+                    <li key={label}><strong>{label}</strong> — {formatCopy(text)}</li>
+                  ))}
+                </ol>
+              </div>
+            )}
             <h2 className="text-2xl font-bold tracking-tight text-navy">{pitch.metricsTitle}</h2>
             <dl className="mt-3 divide-y divide-slate-200">
               {pitch.metrics.map(({ label, text }) => (
