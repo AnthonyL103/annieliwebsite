@@ -1,8 +1,11 @@
 import { useId, useState } from 'react'
 
-export function AnnieNote({ note, alternate, pose }: { note: readonly [string, string]; alternate: boolean; pose: string }) {
+type Note = readonly [opening: string, details: string]
+
+export function AnnieNote({ note, alternate, pose, roadmap }: { note: Note; alternate: boolean; pose: string; roadmap?: boolean }) {
   const [expanded, setExpanded] = useState(false)
   const detailsId = useId()
+  const [opening, details] = note
 
   return (
     <div className={`ali-note flex gap-3 ${alternate ? 'ali-note-reversed flex-row-reverse items-end' : 'items-start'}`}>
@@ -18,7 +21,7 @@ export function AnnieNote({ note, alternate, pose }: { note: readonly [string, s
       </div>
       <div className="ali-bubble min-w-0 flex-1 rounded-3xl border-2 border-violet-300 bg-violet-50 p-4 text-navy shadow-lg shadow-violet-950/10">
         <p className="text-lg font-extrabold tracking-wider text-violet-800">Annie</p>
-        <p className="mt-1 text-base font-bold leading-snug sm:text-lg">{note[0]}</p>
+        <p className="mt-1 text-base font-bold leading-snug sm:text-lg">{opening}</p>
         <button
           type="button"
           aria-expanded={expanded}
@@ -28,7 +31,14 @@ export function AnnieNote({ note, alternate, pose }: { note: readonly [string, s
         >
           {expanded ? 'See less' : 'See more'}
         </button>
-        <p id={detailsId} hidden={!expanded} className="mt-3 text-sm leading-relaxed">{note[1]}</p>
+        <div id={detailsId} hidden={!expanded} className="mt-3 text-sm leading-relaxed">
+          <p>{details}</p>
+          {roadmap && (
+            <a href="#/projects/eatclean/roadmap" className="mt-2 inline-block font-bold text-violet-800 underline underline-offset-4">
+              View the Roadmap <span aria-hidden="true">→</span>
+            </a>
+          )}
+        </div>
       </div>
     </div>
   )

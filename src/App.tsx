@@ -37,7 +37,7 @@ function App() {
   const pageId = route === 'pitches' || route === 'eatclean' ? 'projects'
     : route === 'about' ? 'top'
     : route === 'creator-work' ? 'life'
-    : route === 'healing-with-horses' ? 'service'
+    : route === 'healing-with-horses' ? 'work'
     : route === 'skills' ? 'strengths'
     : nav.find(({ id }) => id === route)?.id ?? 'top'
   const projectId = route === 'eatclean' ? 'eatclean' : detail

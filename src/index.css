@@ -453,45 +453,44 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 .projects-index {
-  background:
-    radial-gradient(ellipse at 0% 0%, #dae9fb 0%, transparent 55%),
-    #f1f4fb;
+  background: radial-gradient(ellipse at 63% 0%, #23364f 0%, transparent 60%), #0e1521;
 }
 
-.projects-ribbon {
-  display: none;
+.technical-projects-header .workflow-circuit {
+  filter: hue-rotate(40deg);
 }
 
-@media (min-width: 64rem) {
-  .projects-ribbon {
-    display: block;
-    position: absolute;
-    inset: 0 0 0 60%;
-    z-index: -1;
-    overflow: hidden;
-    border-radius: 1.25rem;
-    background: radial-gradient(circle, #7085af47 1px, transparent 1.4px) 0 0 / 13px 13px;
-    mask-image: linear-gradient(90deg, transparent, #000 23%, #000 92%, transparent);
-  }
+.technical-project-card {
+  --project-accent: #a6efcc;
+  --project-glow: #77bcab48;
+  border-color: #435266;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
 
-  .projects-ribbon::before,
-  .projects-ribbon::after {
-    content: '';
-    position: absolute;
-    inset: 24% -5% 24% 0;
-    border-radius: 60% 30% 60% 30%;
-    transform: rotate(-10deg);
-  }
+.technical-project-card[data-tone='health'] {
+  --project-accent: #b6ddff;
+  --project-glow: #82bbf04d;
+}
 
-  .projects-ribbon::before {
-    background: linear-gradient(115deg, #c4dcee, #a7bbdc 48%, #d5c4e6);
-  }
+.technical-project-card[data-tone='creator'] {
+  --project-accent: #ead0ff;
+  --project-glow: #cc97e349;
+}
 
-  .projects-ribbon::after {
-    inset: 34% -8% 12% 6%;
-    border-block: 1px solid #667dac61;
-    transform: rotate(-15deg);
-  }
+.technical-project-preview {
+  background: radial-gradient(ellipse at 50% 0%, var(--project-glow), transparent 85%), #0e1725;
+}
+
+.technical-project-card:hover,
+.technical-project-card:focus-within {
+  border-color: var(--project-accent);
+  box-shadow: 0 8px 28px var(--project-glow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .technical-project-arrow { transition: transform 220ms ease; }
+  .technical-project-card:hover .technical-project-arrow,
+  .technical-project-card:focus-within .technical-project-arrow { transform: translateX(3px); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -510,4 +509,134 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes intro-rise-in {
   from { opacity: 0; transform: translate(var(--intro-offset-x, 0), 28px); }
   to { opacity: 1; transform: translate(0, 0); }
+}
+
+.workflow-hero {
+  background-image: radial-gradient(ellipse at 85% 0%, #275c50, transparent 64%);
+}
+
+.workflow-circuit {
+  position: absolute;
+  inset: 0 0 0 42%;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(circle, #b3f4db46 1px, transparent 1.5px) 0 0 / 16px 16px;
+  mask-image: linear-gradient(90deg, transparent, #000 48%);
+}
+
+.workflow-circuit span {
+  position: absolute;
+  inset: 15% -10% auto 20%;
+  height: 45%;
+  border: 1px solid #91e9c254;
+  border-right: 0;
+  border-radius: 3rem 0 0 3rem;
+  transform: skewX(-30deg);
+}
+
+.workflow-circuit span:nth-child(2) { inset: 28% -10% auto 35%; }
+.workflow-circuit span:nth-child(3) { inset: 42% -10% auto 50%; }
+
+.workflow-circuit span::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 25%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #baf4d9;
+  box-shadow: 0 0 12px #baf4d9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .workflow-circuit span::before {
+    animation: workflow-signal 4s ease-out 2 both;
+  }
+
+  .workflow-circuit span:nth-child(2)::before { animation-delay: 200ms; }
+  .workflow-circuit span:nth-child(3)::before { animation-delay: 400ms; }
+
+  .workflow-screen {
+    animation: workflow-screen-in 260ms ease-out both;
+  }
+}
+
+@keyframes workflow-signal {
+  from { left: 12%; opacity: 0; }
+  20% { opacity: 1; }
+  to { left: 96%; opacity: 0; }
+}
+
+@keyframes workflow-screen-in {
+  from { opacity: 0.45; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.roadmap-timeline {
+  border-color: #8cc9af9c;
+}
+
+.roadmap-timeline > li {
+  position: relative;
+}
+
+.roadmap-timeline > li::before {
+  content: '';
+  position: absolute;
+  top: 1.25rem;
+  left: calc(-1rem - 5px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f8b69e;
+  box-shadow: 0 0 10px #f8b69e;
+}
+
+.roadmap-map {
+  background:
+    linear-gradient(28deg, transparent 42%, #efac9794 43% 45%, transparent 46%),
+    repeating-linear-gradient(65deg, transparent 0 18px, #7bba9e55 18px 20px),
+    repeating-linear-gradient(-24deg, #20473d 0 19px, #7bba9e66 19px 21px);
+}
+
+@media (min-width: 40rem) {
+  .roadmap-timeline > li::before { left: calc(-1.75rem - 5px); }
+}
+
+.btn-try-html {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1.375rem;
+  color: #f7f6f0;
+  background: #1e3a2f;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.btn-try-html:hover {
+  background: #a74525;
+}
+
+.btn-try-html:focus-visible {
+  outline: 2px solid #1e3a2f;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-try-html:hover { transform: translateY(-2px); }
+  .btn-try-html:active { transform: translateY(0); }
+  .btn-try-html [aria-hidden] { transition: transform 180ms ease; }
+  .btn-try-html:hover [aria-hidden] { transform: translate(2px, -2px); }
+}
+
+.eatclean-mobile-layout {
+  background-image:
+    radial-gradient(ellipse at 85% 45%, #c9ddcc 0%, transparent 58%),
+    radial-gradient(circle, #41645430 1px, transparent 1.4px);
+  background-size: 100% 100%, 16px 16px;
 }

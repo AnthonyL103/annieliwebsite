@@ -61,17 +61,20 @@ type IntroHighlight = {
 
 export const stats: readonly IntroHighlight[] = [
   {
-    title: 'Medical Assistant & Office Operations',
-    detail: 'Coastal Well Woman · Patient intake, scheduling, referrals, and lab follow-up',
+    title: 'Product & Technical Projects',
+    detail: 'Designed a bulk-invite workflow for Tebra and built EatClean, a meal-planning prototype.',
   },
   {
-    title: 'Content Creation',
-    detail: 'Social media marketing, graphic design, and short-form video. I create fitness and nutrition content as @annieliifts.',
+    title: 'Clinic Management & Operations',
+    detail: 'Coordinated scheduling, referrals, patient communication in Tebra, and lab follow-up at Coastal Well Woman.',
   },
-  { title: 'Independent Product Pitches', detail: 'Product concepts for Tebra and Wirecutter' },
   {
-    title: 'Social Media & Organization Director',
-    detail: 'Business Manager · Coastal Well Woman and Project CARE',
+    title: 'Founding Board Member & Creative Director',
+    detail: 'Helped launch UCSB’s Project CARE chapter, created 40+ graphics and videos, and grew its Instagram to 500 followers in two months.',
+  },
+  {
+    title: 'Independent Content Creator',
+    detail: 'Reached 700 followers and 70,000 views in my first 10 days on @annieliifts by using audience analytics to refine my fitness and nutrition videos.',
   },
 ]
 

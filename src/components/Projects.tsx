@@ -1,87 +1,120 @@
+import { useState } from 'react'
+import { photos } from '../data/photos'
 import { pitches } from '../data/pitches'
 import { EatClean } from './EatClean'
 import { PitchFeature } from './PitchFeature'
 import { Reveal } from './Reveal'
 
-const [eatClean, tebra, creatorPicks] = [
+const projects = [
   {
     id: 'eatclean',
     name: 'EatClean',
-    category: 'Interactive prototype',
-    summary: 'A fitness meal planner that turns nutrition goals and a weekly budget into meals, a grocery list, and a cost breakdown.',
-    color: 'border-emerald-900/15 bg-[#f1f8f1] text-emerald-900',
-    arrowColor: 'bg-[#dce7d9] text-[#435d45]',
+    title: 'EatClean',
+    section: 'Mobile Apps',
+    filter: 'Mobile Apps',
+    summary: 'A constraint-driven nutrition planner that turns fitness goals, food preferences, and a budget into a week of meals and a grocery list.',
+    tags: ['Product Design', 'HTML/CSS/JS', 'localStorage', 'Figma Make'],
+    action: 'Explore EatClean',
+    preview: `${import.meta.env.BASE_URL}demos/eatclean-workflow/08b-Weekly-review.png`,
+    alt: 'EatClean prototype showing a weekly meal plan and daily nutrition targets',
+    tone: 'nutrition',
   },
   {
     id: 'tebra',
     name: 'Tebra Patient Portal Activation',
-    category: 'Healthcare workflow',
-    summary: 'A proposed way for clinic teams to filter patients by portal activation status and send invitations in batches.',
-    color: 'border-sky-900/15 bg-[#f4f9ff] text-sky-900',
-    arrowColor: 'bg-[#dce6f0] text-[#3f5773]',
+    title: 'Bulk Patient Portal Invitations (Tebra EHR)',
+    section: 'Improved Workflows',
+    filter: 'Health-Tech Workflows',
+    summary: 'A clinic workflow proposal from my time at Coastal Well Woman, with batch invites, eligibility checks, and a review step before sending.',
+    tags: ['Product Management', 'Healthcare IT', 'Workflow Design'],
+    action: 'View Workflow Spec',
+    preview: photos.pitchReview,
+    alt: 'Tebra proposal mockup showing the review step for batch portal invitations',
+    tone: 'health',
   },
   {
     id: 'creator-picks',
     name: 'Wirecutter Creator Picks',
-    category: 'Creator tools',
-    summary: 'A concept for creators to publish firsthand product comparisons and share their favorite picks in one place.',
-    color: 'border-violet-900/15 bg-[#f8f5ff] text-violet-900',
-    arrowColor: 'bg-[#e8e0ec] text-[#624e6a]',
+    title: 'CreatorPicks',
+    section: 'Independent Product Concept',
+    filter: 'Product Concepts',
+    summary: 'A hub for creator gear comparisons and curated picks, with My Reviews and My Product Favorites tabs and clear affiliate disclosures.',
+    tags: ['Product Concept', 'UX Design', 'Creator Commerce'],
+    action: 'View Product Spec',
+    preview: photos.creatorReviews,
+    alt: 'CreatorPicks mockup showing the creator profile and product reviews',
+    tone: 'creator',
   },
 ] as const
 
-function ProjectBanner({ item, featured = false }: { item: typeof eatClean | typeof tebra | typeof creatorPicks; featured?: boolean }) {
-  const figures = pitches.find(({ id }) => id === item.id)?.figures ?? []
+const filters = ['All', ...projects.map(({ filter }) => filter)] as const
+
+function ProjectsIndex() {
+  const [filter, setFilter] = useState<(typeof filters)[number]>('All')
+  const visibleProjects = projects.filter((project) => filter === 'All' || filter === project.filter)
 
   return (
-    <article className={`relative flex h-full min-w-0 flex-col rounded-2xl border p-5 shadow-sm transition-shadow hover:shadow-md focus-within:shadow-md sm:p-6 ${item.color}`}>
-      {item.id === 'eatclean' ? (
-        <div aria-hidden="true" className="pointer-events-none relative order-last mt-5 h-32 w-40 self-center sm:absolute sm:right-10 sm:top-1/2 sm:mt-0 sm:w-48 sm:-translate-y-1/2 lg:right-12">
-          <div className="absolute left-2 top-0 w-21 -rotate-9 rounded-2xl border-2 border-[#456241] bg-[#faf7ef] p-2 shadow-md">
-            <div className="mx-auto mb-2 h-1 w-5 rounded-full bg-[#456241]" />
-            <div className="rounded-lg bg-[#cfdfbc] p-1.5 text-[0.55rem] font-extrabold text-[#30482d]">Meal plan</div>
-            <div className="mt-1.5 flex items-center gap-1">
-              <div className="grid size-6 shrink-0 place-items-center rounded-full bg-[#f5d5bf] text-xs">🥣</div>
-              <div className="space-y-1"><div className="h-1 w-5 rounded-full bg-[#78a05e]" /><div className="h-1 w-4 rounded-full bg-[#cfdfbc]" /></div>
-            </div>
-            <div className="mt-1.5 h-1.5 rounded-full bg-[#d5aa44]/45" />
-          </div>
-          <div className="absolute right-1 top-8 w-23 rotate-10 rounded-xl border border-[#b7c6a6] bg-[#fffdf6] p-2 shadow-md">
-            <p className="text-[0.55rem] font-extrabold text-[#30482d]">Grocery list</p>
-            <div className="mt-1 flex items-center gap-1 text-[0.58rem] font-bold text-[#456241]">✓ <span className="h-1 w-9 rounded-full bg-[#cfdfbc]" /></div>
-            <div className="flex items-center gap-1 text-[0.58rem] font-bold text-[#456241]">✓ <span className="h-1 w-7 rounded-full bg-[#cfdfbc]" /></div>
-            <div className="mt-1 w-fit rounded-full bg-[#f5d5bf] px-1.5 py-0.5 text-[0.52rem] font-bold text-[#793a26]">Budget</div>
-          </div>
-        </div>
-      ) : (
-        <div aria-hidden="true" className="pointer-events-none relative order-last mt-5 h-32 w-56 max-w-full self-center">
-          {figures.filter((_, index) => index === 0 || index === (item.id === 'tebra' ? 2 : 1)).map((figure, index) => (
-            <div
-              key={figure.src}
-              className={`absolute w-[66%] rounded-lg border border-current/20 bg-white p-1.5 shadow-md ${index === 0 ? 'left-0 top-1 -rotate-8' : 'bottom-0 right-0 rotate-8'}`}
-            >
-              <img src={figure.src} alt="" loading="lazy" className="aspect-[16/9] w-full rounded object-cover object-top" />
-            </div>
-          ))}
-        </div>
-      )}
-      <p className="text-sm font-bold">{item.category}</p>
-      <h3 className={`mt-2 font-extrabold tracking-tight text-navy ${featured ? 'text-3xl sm:pr-48 sm:text-5xl' : 'text-2xl'}`}>{item.name}</h3>
-      <p className={`mb-5 mt-3 max-w-xl flex-1 leading-relaxed text-ink ${featured ? 'sm:max-w-[calc(100%-15rem)]' : ''}`}>{item.summary}</p>
-      <a href={`#/projects/${item.id}`} className="inline-flex min-h-12 w-fit max-w-full items-center gap-3 rounded-full border border-[#d9d4c9] bg-[#fffdf8] py-2 pl-5 pr-2 text-base font-bold leading-snug text-navy shadow-sm transition hover:bg-white hover:shadow-md after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
-        <span>See {item.name}</span>
-        <span aria-hidden="true" className={`grid size-8 shrink-0 place-items-center rounded-full ${item.arrowColor}`}>↗</span>
-      </a>
-    </article>
+    <>
+      <Reveal>
+        <header className="technical-projects-header relative isolate overflow-hidden rounded-3xl border border-slate-700/80 bg-[#131d2e] px-5 py-7 sm:px-8 sm:py-9">
+          <div className="workflow-circuit" aria-hidden="true"><span /><span /><span /></div>
+          <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">Technical Projects</h1>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            Product management and design case studies across nutrition, clinical workflows, and creator commerce.
+          </p>
+        </header>
+      </Reveal>
+      <div role="group" aria-label="Filter projects by category" className="my-5 flex flex-wrap gap-2">
+        {filters.map((option) => (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={filter === option}
+            onClick={() => setFilter(option)}
+            className="rounded-lg border border-slate-600 px-3.5 py-2 font-mono text-sm font-semibold text-slate-300 transition-colors hover:border-slate-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 aria-pressed:border-sky-300 aria-pressed:bg-sky-300/15 aria-pressed:text-sky-100"
+          >
+            {option}
+          </button>
+        ))}
+      </div>
+      <div className="sr-only" role="status">{visibleProjects.length} {visibleProjects.length === 1 ? 'project' : 'projects'} shown</div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {visibleProjects.map((item, index) => (
+          <Reveal key={item.id} delay={index * 85} className="min-w-0">
+            <section className="technical-project-card relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border bg-[#151e2d]" data-tone={item.tone} aria-labelledby={`category-${item.id}`}>
+              <h2 id={`category-${item.id}`} className="flex min-h-15 items-center gap-2.5 px-4 py-3 text-lg font-bold leading-tight tracking-tight text-[var(--project-accent)]">
+                <span aria-hidden="true" className="h-5 w-0.5 shrink-0 rounded-full bg-current" />
+                {item.section}
+              </h2>
+              <div className="technical-project-preview overflow-hidden border-y border-slate-300/15 px-4 pt-3">
+                <img src={item.preview} alt={item.alt} className="h-32 w-full rounded-t-lg border border-slate-200/25 bg-slate-800 object-cover object-top sm:h-36" />
+              </div>
+              <div className="flex flex-1 flex-col p-4">
+                <h3 className="text-xl font-bold leading-tight tracking-tight text-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.summary}</p>
+                <ul className="mb-4 mt-3 flex flex-wrap gap-1.5" aria-label="Project skills and tools">
+                  {item.tags.map((tag) => (
+                    <li key={tag} className="rounded-md border border-slate-600/80 bg-slate-900/65 px-2 py-1 font-mono text-[0.69rem] text-slate-200">{tag}</li>
+                  ))}
+                </ul>
+                <a href={`#/projects/${item.id}`} className="mt-auto inline-flex min-h-10 w-fit items-center gap-2 rounded-lg border border-current/30 px-3 py-2 text-sm font-bold text-[var(--project-accent)] after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300">
+                  {item.action} <span className="technical-project-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </section>
+          </Reveal>
+        ))}
+      </div>
+    </>
   )
 }
 
 export function Projects({ projectId, subpage }: { projectId: string; subpage: string }) {
-  const project = [eatClean, tebra, creatorPicks].find(({ id }) => id === projectId)
+  const project = projects.find(({ id }) => id === projectId)
   const pitch = pitches.find(({ id }) => id === projectId)
 
   return (
-    <section className={`portfolio-section pb-20 ${project ? 'pt-16' : 'projects-index pt-8 sm:pt-12'}`}>
+    <section className={`portfolio-section pb-20 ${project ? 'pt-16' : 'projects-index min-h-[calc(100svh-5rem)] pt-8 sm:pt-10'}`}>
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
         {project ? (
           <>
@@ -89,56 +122,27 @@ export function Projects({ projectId, subpage }: { projectId: string; subpage: s
               ← All technical projects
             </a>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-              <h1 className="text-4xl font-bold tracking-tight text-navy sm:text-6xl">{project.name}</h1>
+              <h1 className="text-4xl font-bold tracking-tight text-navy sm:text-6xl">{pitch?.title ?? project.name}</h1>
               {project.id === 'eatclean' && (
                 <a
                   href={`${import.meta.env.BASE_URL}demos/eatclean.html`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border-2 border-emerald-800 bg-emerald-200 px-5 py-3 font-extrabold text-emerald-950 shadow-[0_4px_0_#166534] transition hover:-translate-y-0.5 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-800"
+                  className="btn-try-html"
                 >
-                  <span aria-hidden="true">✦</span> Try the EatClean demo <span aria-hidden="true">↗</span>
+                  <span>Try the HTML Prototype</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
               )}
             </div>
             <div className="mt-10">
               {pitch ? (
-                <PitchFeature pitch={pitch} accent={pitch.id === 'tebra' ? 'sea' : 'coral'} />
+                <PitchFeature pitch={pitch} />
               ) : <EatClean subpage={subpage} />}
             </div>
           </>
         ) : (
-          <>
-            <Reveal from="rise">
-              <header className="relative isolate lg:pr-[42%]">
-                <div className="projects-ribbon" aria-hidden="true" />
-                <h1 className="text-4xl font-extrabold tracking-tight text-navy sm:text-6xl">Technical Projects</h1>
-                <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
-                  I build apps and prototype ideas for the tools people already use.
-                </p>
-              </header>
-            </Reveal>
-            <Reveal from="rise" delay={100} className="mt-7">
-              <section aria-labelledby="original-apps">
-                <h2 id="original-apps" className="mb-3 text-xl font-bold text-navy sm:text-2xl">Mobile Apps</h2>
-                <ProjectBanner item={eatClean} featured />
-              </section>
-            </Reveal>
-            <div className="mt-4 grid gap-4 md:grid-cols-2">
-              <Reveal from="rise" delay={135} className="grid">
-                <section aria-labelledby="workflow-improvements" className="grid grid-rows-[auto_1fr]">
-                  <h2 id="workflow-improvements" className="mb-3 text-xl font-bold text-navy sm:text-2xl">Workflow Improvements</h2>
-                  <ProjectBanner item={tebra} />
-                </section>
-              </Reveal>
-              <Reveal from="rise" delay={220} className="grid">
-                <section aria-labelledby="independent-concepts" className="grid grid-rows-[auto_1fr]">
-                  <h2 id="independent-concepts" className="mb-3 text-xl font-bold text-navy sm:text-2xl">Independent Concepts</h2>
-                  <ProjectBanner item={creatorPicks} />
-                </section>
-              </Reveal>
-            </div>
-          </>
+          <ProjectsIndex />
         )}
       </div>
     </section>
