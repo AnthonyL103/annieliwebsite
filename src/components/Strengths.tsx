@@ -1,5 +1,6 @@
 import { capabilities, strengths } from '../data/strengths'
 import { Reveal } from './Reveal'
+import { Skills } from './Skills'
 
 export function Strengths() {
   return (
@@ -14,7 +15,7 @@ export function Strengths() {
             </p>
           </header>
         </Reveal>
-        <section id="skills" aria-labelledby="capabilities-title" className="mt-8 scroll-mt-32">
+        <section aria-labelledby="capabilities-title" className="mt-8">
           <h2 id="capabilities-title" className="mb-4 border-b border-slate-400/45 pb-2 text-2xl font-bold tracking-tight text-navy sm:text-3xl">Capabilities &amp; Stack</h2>
           <div className="grid gap-4 md:grid-cols-2">
             {capabilities.map(({ title, tags, copy }) => (
@@ -45,6 +46,7 @@ export function Strengths() {
             ))}
           </div>
         </section>
+        <Skills />
       </div>
     </div>
   )
