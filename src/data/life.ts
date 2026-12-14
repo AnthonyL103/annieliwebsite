@@ -48,7 +48,7 @@ export const life: readonly LifeStory[] = [
   {
     id: 'family', tag: 'Family', title: 'Very close with my family',
     copy: 'I feel a little left out now that my older brother Anthony has a job in Seattle, where I am from, and my younger brother Andy is finishing his last year of high school. So here is a picture I definitely did not edit myself onto of all of us at Dad’s birthday dinner. Truth be told, I miss my mom’s cooking the most.',
-    image: photos.family, alt: 'Annie’s family at dinner, with Annie edited into the photo', position: '50% 30%',
+    image: photos.family, alt: 'Annie’s family at dinner, with Annie edited into the photo', position: '50% 50%',
   },
 ]
 

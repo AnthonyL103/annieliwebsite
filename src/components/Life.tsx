@@ -23,7 +23,7 @@ export function Life() {
             <Reveal key={id} className={id === 'family' ? 'sm:col-span-2 lg:col-span-3' : undefined}>
               <article id={id} className="h-full scroll-mt-32 rounded-2xl border border-orange-900/15 bg-[#fffaf3] p-2.5">
                 <figure className={id === 'family' ? 'grid items-center gap-2 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:gap-5' : undefined}>
-                  <img src={image} alt={alt} loading="lazy" style={{ objectPosition: position }} className={`block w-full rounded-xl border border-orange-900/15 object-cover ${id === 'family' ? 'aspect-[16/10] md:max-h-60' : 'aspect-[4/3]'}`} />
+                  <img src={image} alt={alt} loading="lazy" style={{ objectPosition: position }} className="block aspect-[4/3] w-full rounded-xl border border-orange-900/15 object-cover" />
                   <figcaption className="p-3">
                     <span className="inline-flex rounded-full border border-orange-900/15 bg-[#f7e4d7] px-2.5 py-1 text-xs font-semibold text-[#783a2a]">{tag}</span>
                     <h2 className="mt-2 text-xl font-bold tracking-tight text-navy">{title}</h2>
