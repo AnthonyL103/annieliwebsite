@@ -15,7 +15,7 @@ export function Life() {
               <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">Outside of Work</h1>
               <p className="mt-3 max-w-prose text-lg text-indigo-100">What recharges me when I’m off the clock—coastal air, lifting heavy, good food, and the people and places around Santa Barbara that keep me grounded.</p>
             </div>
-            <AnnieNote pose="mischievous" alternate={false} note={["I’m all about life/work balance. Life gets first billing. Let me show you who I am behind the scenes!"]} />
+            <AnnieNote pose="mischievous" alternate={false} note={["I’m all about life/work balance. Let me show you who I am behind the scenes!"]} />
           </header>
         </Reveal>
         <div className="mt-7 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
