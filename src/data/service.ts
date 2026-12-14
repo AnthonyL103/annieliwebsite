@@ -20,7 +20,7 @@ export const service: readonly ServiceItem[] = [
   {
     id: 'care-social',
     tag: 'Content and communications',
-    title: 'Social Media Director',
+    title: 'Creative Director',
     org: 'Project CARE for Women’s Health, UCSB',
     meta: '500 Instagram followers in the first two months',
     text: 'I plan, create, and publish content for Project CARE, from our Women’s Health Wednesday graphics to event posts and Reels. I’m usually either in front of the camera or editing.',

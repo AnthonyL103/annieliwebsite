@@ -8,17 +8,13 @@ export type StoryBeat = { readonly label: string; readonly text: string }
 
 export type Pitch = {
   readonly id: string
-  readonly eyebrow: string
   readonly title: string
-  readonly byline: string
-  readonly summary: string
-  readonly story: readonly StoryBeat[]
-  readonly featuresTitle: string
-  readonly features: readonly string[]
-  readonly tags: readonly string[]
-  /** First figure is the large one, the rest sit side by side beneath it. */
-  readonly figures: readonly Figure[]
-  readonly chip: string
+  readonly metadata: readonly StoryBeat[]
+  readonly overview: string
+  readonly figures: readonly (Figure & { readonly label: string })[]
+  readonly specs: readonly (readonly [string, string])[]
+  readonly validation: string
+  readonly metrics: readonly (readonly [string, string])[]
   readonly disclaimer: string
 }
 

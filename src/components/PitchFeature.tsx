@@ -1,99 +1,85 @@
-import type { Accent, Figure, Pitch } from '../data/types'
-import { accentStyles } from '../lib/accents'
+import { useRef } from 'react'
+import type { Pitch } from '../data/types'
 import { Reveal } from './Reveal'
-import { Scribble } from './Scribble'
 
-type Props = { pitch: Pitch; accent: Accent }
-
-function FigureCard({ figure }: { figure: Figure }) {
+function SpecTable({ label, rows }: { label: string; rows: Pitch['specs'] }) {
   return (
-    <figure
-      className="portfolio-card h-full overflow-hidden p-2.5"
-    >
-      <img src={figure.src} alt={figure.alt} className="h-auto w-full border border-ink/10" loading="lazy" />
-      <figcaption className="px-1 pb-0.5 pt-2 text-sm leading-tight text-ink">{figure.caption}</figcaption>
-    </figure>
+    <table className="w-full border-collapse text-left text-sm leading-relaxed">
+      <thead className="border-y border-slate-300 bg-slate-100 font-mono text-xs text-navy">
+        <tr><th scope="col" className="px-3 py-2.5">{label}</th><th scope="col" className="px-3 py-2.5">Details</th></tr>
+      </thead>
+      <tbody>
+        {rows.map(([name, detail]) => (
+          <tr key={name} className="border-b border-slate-200 last:border-0">
+            <th scope="row" className="w-[30%] px-3 py-2.5 align-top font-semibold text-navy">{name}</th>
+            <td className="px-3 py-2.5 align-top text-ink">{detail}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   )
 }
 
-/** A product case study with screenshots alongside the proposal. */
-export function PitchFeature({ pitch: p, accent }: Props) {
-  const a = accentStyles[accent]
-  const [lead, ...rest] = p.figures
+export function PitchFeature({ pitch }: { pitch: Pitch }) {
+  const walkthroughHeading = useRef<HTMLHeadingElement>(null)
 
   return (
-    <article className="grid items-start gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-      <div className="relative mx-auto w-full max-w-xl lg:sticky lg:top-24 lg:max-w-none">
-        {lead && (
-          <Reveal from="rise">
-            <FigureCard figure={lead} />
-          </Reveal>
-        )}
-        <div className="mt-6 grid grid-cols-2 gap-5">
-          {rest.map((f, i) => (
-            <Reveal key={f.src} from="rise" delay={250 + i * 180}>
-              <FigureCard figure={f} />
-            </Reveal>
-          ))}
-        </div>
-        <Reveal from="rise" delay={700} className="absolute -left-2 -top-5 z-10 sm:-left-5">
-          <span className="rounded-lg border border-indigo-300 bg-indigo-100 px-3 py-1 text-sm font-semibold text-indigo-900">
-            {p.chip}
-          </span>
-        </Reveal>
-      </div>
-
-      <div>
-        <Reveal from="left">
-          <div className="relative inline-block">
-            <span className={`font-mono text-sm font-semibold uppercase tracking-widest ${a.text}`}>{p.eyebrow}</span>
-          </div>
-          <h2 className="font-display mt-4 text-3xl font-semibold leading-tight tracking-tight text-navy sm:text-4xl">{p.title}</h2>
-          <p className="mt-2 text-base text-muted">{p.byline}</p>
-          <p className="mt-4 text-lg leading-relaxed text-ink">{p.summary}</p>
-        </Reveal>
-
-        <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          {p.story.map((s, i) => (
-            <Reveal key={s.label} from="rise" delay={i * 110}>
-              <div
-                className="portfolio-card h-full p-5"
-              >
-                <h3 className={`text-lg font-semibold leading-tight ${a.text}`}>
-                  {s.label}
-                </h3>
-                <p className="mt-2 text-[15px] leading-7 text-ink">{s.text}</p>
+    <article className="grid gap-5">
+      <Reveal>
+        <section className="overflow-hidden rounded-2xl border border-slate-700 bg-[#151e2d] p-5 text-slate-100 sm:p-7">
+          <h2 className="text-2xl font-bold tracking-tight text-white">Overview &amp; Problem</h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-slate-200">{pitch.overview}</p>
+          <dl className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {pitch.metadata.map(({ label, text }) => (
+              <div key={label} className="rounded-lg border border-slate-600 bg-slate-950/40 px-3 py-2">
+                <dt className="font-mono text-xs font-bold text-sky-200">{label}</dt>
+                <dd className="mt-1 text-sm leading-snug text-slate-100">{text}</dd>
               </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal delay={100}>
-          <h3 className="font-hand mt-9 text-3xl font-bold text-navy">{p.featuresTitle}</h3>
-        </Reveal>
-        <ul className="mt-3 space-y-3">
-          {p.features.map((f, i) => (
-            <Reveal key={f} from="left" delay={80 + i * 120}>
-              <li className="flex gap-3 text-[15px] leading-relaxed text-ink">
-                <Scribble variant="check" strokeWidth={3} delay={200 + i * 120} className="mt-0.5 h-6 w-6 shrink-0 text-palm" />
-                {f}
-              </li>
-            </Reveal>
-          ))}
-        </ul>
-
-        <Reveal delay={300}>
-          <div className="mt-6 flex flex-wrap gap-2.5">
-            {p.tags.map((t) => (
-              <span
-                key={t}
-                className={`rounded-sm border border-gold-deep/30 bg-gold-soft px-3 py-1 text-xs font-extrabold text-navy`}
-              >
-                {t}
-              </span>
+            ))}
+          </dl>
+          <button
+            type="button"
+            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-md text-sm font-semibold text-sky-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
+            onClick={() => {
+              walkthroughHeading.current?.focus({ preventScroll: true })
+              walkthroughHeading.current?.scrollIntoView({ block: 'start' })
+            }}
+          >
+            Continue to walkthrough <span aria-hidden="true">↓</span>
+          </button>
+        </section>
+      </Reveal>
+      <Reveal>
+        <section className="rounded-2xl border border-slate-300 bg-white/90 p-5 sm:p-7">
+          <h2 ref={walkthroughHeading} tabIndex={-1} className="scroll-mt-24 text-2xl font-bold tracking-tight text-navy">Solution &amp; UI Walkthrough</h2>
+          <p className="mt-2 text-sm text-muted">{pitch.disclaimer}</p>
+          <div className="mt-4 grid gap-3 md:grid-cols-3">
+            {pitch.figures.map(({ label, src, alt, caption }) => (
+              <figure key={src} className="overflow-hidden rounded-xl border border-slate-300 bg-slate-50">
+                <figcaption className="border-b border-slate-300 bg-slate-100 px-3 py-2 font-mono text-xs font-bold text-navy">{label}</figcaption>
+                <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open full image: ${label}`} className="group relative grid aspect-[16/10] place-items-center bg-slate-200/65 p-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-700">
+                  <img src={src} alt={alt} loading="lazy" className="h-full min-h-0 w-full object-contain" />
+                  <span aria-hidden="true" className="absolute bottom-2 right-2 rounded-md bg-slate-950 px-2 py-1 text-xs font-bold text-white group-hover:bg-sky-800">↗</span>
+                </a>
+                <p className="px-3 py-2.5 text-sm leading-relaxed text-ink">{caption}</p>
+              </figure>
             ))}
           </div>
-          <p className="mt-4 text-sm text-muted">{p.disclaimer}</p>
+        </section>
+      </Reveal>
+      <div className="grid items-start gap-5 lg:grid-cols-2">
+        <Reveal>
+          <section className="overflow-hidden rounded-2xl border border-slate-300 bg-white/90">
+            <h2 className="px-4 py-4 text-xl font-bold tracking-tight text-navy">Product &amp; Technical Specs</h2>
+            <SpecTable label="Requirement" rows={pitch.specs} />
+          </section>
+        </Reveal>
+        <Reveal>
+          <section className="overflow-hidden rounded-2xl border border-slate-300 bg-white/90">
+            <h2 className="px-4 pt-4 text-xl font-bold tracking-tight text-navy">Validation &amp; Success Metrics</h2>
+            <p className="px-4 pb-4 pt-2 text-sm leading-relaxed text-ink">{pitch.validation}</p>
+            <SpecTable label="Metric" rows={pitch.metrics} />
+          </section>
         </Reveal>
       </div>
     </article>
