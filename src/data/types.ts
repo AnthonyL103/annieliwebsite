@@ -17,34 +17,10 @@ export type Pitch = {
   readonly figures: readonly (Figure & { readonly label: string })[]
   readonly specsTitle: string
   readonly specs: readonly (StoryBeat & { readonly id: string })[]
+  readonly impact?: readonly StoryBeat[]
+  readonly testing?: { readonly intro: string; readonly cases: readonly StoryBeat[] }
   readonly metricsTitle: string
   readonly metrics: readonly StoryBeat[]
-}
-
-export type WorkRole = {
-  readonly id: string
-  readonly eyebrow: string
-  readonly title: string
-  readonly summary: string
-  readonly bullets: readonly string[]
-  readonly accent: Accent
-}
-
-export type ServiceItem = {
-  readonly id: string
-  readonly tag: string
-  readonly title: string
-  readonly org: string
-  readonly meta?: string
-  readonly text: string
-  readonly image?: string
-  readonly imageAlt?: string
-  readonly imagePos?: string
-  readonly logo?: string
-  /** Use `contain` for logos so they are never cropped. */
-  readonly imageFit?: 'cover' | 'contain'
-  readonly link?: LinkRef
-  readonly accent: Accent
 }
 
 export type LifeItem = {

@@ -6,19 +6,15 @@ import { Hero } from './components/Hero'
 import { Life } from './components/Life'
 import { Nav } from './components/Nav'
 import { Projects } from './components/Projects'
-import { Service } from './components/Service'
-import { Skills } from './components/Skills'
 import { Stats } from './components/Stats'
 import { Strengths } from './components/Strengths'
-import { Work } from './components/Work'
+import { Experience } from './components/Experience'
 import { nav } from './data/profile'
 
 const pages = {
   top: <><Hero /><About /><Stats /><CampusBand /></>,
-  work: <Work />,
-  strengths: <><Strengths /><Skills /></>,
-  service: <Service />,
-  life: <Life />,
+  experience: <Experience />,
+  strengths: <Strengths />,
   contact: <Contact />,
 }
 
@@ -37,11 +33,11 @@ function App() {
   const pageId = route === 'pitches' || route === 'eatclean' ? 'projects'
     : route === 'about' ? 'top'
     : route === 'creator-work' ? 'life'
-    : route === 'healing-with-horses' ? 'work'
+    : ['work', 'service', 'healing-with-horses'].includes(route) ? 'experience'
     : route === 'skills' ? 'strengths'
     : nav.find(({ id }) => id === route)?.id ?? 'top'
   const projectId = route === 'eatclean' ? 'eatclean' : detail
-  const anchor = ['about', 'creator-work', 'healing-with-horses', 'skills'].includes(route) ? route : ''
+  const anchor = route === 'service' ? 'leadership' : ['about', 'creator-work', 'healing-with-horses', 'skills'].includes(route) ? route : ''
   const main = useRef<HTMLElement>(null)
   const previousHash = useRef(hash)
 
@@ -58,7 +54,7 @@ function App() {
     <div className="flex min-h-screen flex-col">
       <Nav active={pageId} />
       <main key={hash} ref={main} tabIndex={-1} className={`grow overflow-x-clip focus:outline-none ${pageId === 'contact' ? 'flex' : ''}`}>
-        {pageId === 'projects' ? <Projects projectId={projectId} subpage={subpage} /> : pages[pageId]}
+        {pageId === 'projects' ? <Projects projectId={projectId} subpage={subpage} /> : pageId === 'life' ? <Life /> : pages[pageId]}
       </main>
     </div>
   )

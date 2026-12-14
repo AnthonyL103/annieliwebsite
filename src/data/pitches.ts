@@ -41,11 +41,27 @@ export const pitches: readonly Pitch[] = [
       { id: 'SEL-03', label: 'Batch Selection State', text: 'Support `Select all eligible` and row-level toggles while dynamically computing `selected_count` and `skipped_count` for the active filtered view.' },
       { id: 'REV-04', label: 'Pre-Send Review Payload', text: 'Generate a confirmation summary grouping recipients by action type (`first_invitation` count + list, `reminder` count + list, `skipped` count + reason) prior to triggering the batch email send action.' },
     ],
-    metricsTitle: 'Usability Testing & Success Metrics',
+    impact: [
+      { label: 'Why This Matters', text: 'Patient-authored portal messages rose **153%** between 2020 and 2025 (from 0.99 to 2.50 messages per active patient per year), with higher messaging prevalence among female patients (33.0% vs. 26.1% among male patients). Yet active portal engagement across outpatient populations often hovers around **20%–30%**, leaving a major onboarding gap.' },
+      { label: 'Operational Impact at Coastal Well Woman', text: "At Coastal Well Woman, where providers rely on Tebra's portal for prescriptions, symptoms, and lab results, checking portal activation chart by chart didn't scale across full patient rosters or part-time shifts. Replacing manual lookups with activation-status filtering, automatic skip guardrails, and a pre-send review modal turns a repetitive, error-prone administrative task into a single, reliable batch workflow." },
+    ],
+    testing: {
+      intro: 'To validate usability before engineering rollout, I would run a timed benchmark test with front-desk clinic staff using a controlled **6-patient test scenario** designed to cover every edge case in the workflow:',
+      cases: [
+        { label: 'Unactivated New Patient', text: 'Should be selected and labeled *First invitation*.' },
+        { label: 'Unactivated Returning Patient', text: 'Previously invited, still unactivated; should be selected and labeled *Reminder* so returning patients accustomed to phone calls understand exclusive portal messaging expectations.' },
+        { label: 'Already-Activated Patient', text: 'Filtered out of the *Not activated* view.' },
+        { label: 'Opted-Out Patient', text: 'Automatically unchecked and flagged *Skip — opted out*.' },
+        { label: 'Missing Email Patient', text: 'Automatically unchecked and flagged *Skip — missing email*.' },
+        { label: 'Active EHR Record Verification', text: 'Distinguishes a patient who simply has a practice account from one who has actually logged in and activated their portal.' },
+      ],
+    },
+    metricsTitle: 'Protocol & Success Metrics',
     metrics: [
-      { label: 'Benchmark Test Setup', text: 'Run a timed usability test with clinic front-desk staff using a 6-patient test set covering an unactivated new patient, an unactivated returning patient needing a reminder, an already-activated patient, an opted-out patient, and a missing email.' },
-      { label: 'Efficiency Metrics', text: 'Task completion time and total chart/screen transitions compared against the legacy per-chart flow.' },
-      { label: 'Accuracy & Adoption KPIs', text: 'Percentage of eligible recipients matched to the intended action (`First invitation` vs. `Reminder`), zero unintended sends to skipped/opted-out patients, staff expectation check before confirming, portal activation rate, and reduction in routine phone inquiries.' },
+      { label: 'Time & Navigation Efficiency', text: 'Measure total task completion time and number of patient charts/screens opened per batch compared to the legacy per-chart flow (*Demographics > Patient Portal*).' },
+      { label: 'Batch & Label Accuracy', text: 'Verify 100% precision in matching eligible patients to *First invitation* vs. *Reminder* and **0 unintended sends** to missing-email or opted-out records.' },
+      { label: 'Pre-Send Comprehension Check', text: 'Before staff click *Send* on the review modal, ask who they expect will receive each message type to confirm label clarity.' },
+      { label: 'Downstream Clinic KPIs', text: 'Track post-launch portal activation rates across new and returning cohorts alongside reductions in routine front-desk phone inquiries.' },
     ],
   },
   {

@@ -652,3 +652,10 @@ html.lenis, html.lenis body { height: auto; }
 .technical-project-action:focus-visible {
   box-shadow: 0 0 18px var(--project-glow);
 }
+
+.life-hero {
+  background-image:
+    radial-gradient(circle at 80% 20%, #7565ac75, transparent 55%),
+    radial-gradient(circle, #d5c7f460 1px, transparent 1.5px);
+  background-size: 100% 100%, 19px 19px;
+}
