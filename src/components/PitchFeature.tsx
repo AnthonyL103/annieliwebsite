@@ -1,87 +1,115 @@
-import { useRef } from 'react'
 import type { Pitch } from '../data/types'
 import { Reveal } from './Reveal'
 
-function SpecTable({ label, rows }: { label: string; rows: Pitch['specs'] }) {
-  return (
-    <table className="w-full border-collapse text-left text-sm leading-relaxed">
-      <thead className="border-y border-slate-300 bg-slate-100 font-mono text-xs text-navy">
-        <tr><th scope="col" className="px-3 py-2.5">{label}</th><th scope="col" className="px-3 py-2.5">Details</th></tr>
-      </thead>
-      <tbody>
-        {rows.map(([name, detail]) => (
-          <tr key={name} className="border-b border-slate-200 last:border-0">
-            <th scope="row" className="w-[30%] px-3 py-2.5 align-top font-semibold text-navy">{name}</th>
-            <td className="px-3 py-2.5 align-top text-ink">{detail}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  )
+function formatCopy(text: string) {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g).map((part, index) => {
+    if (part.startsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>
+    if (part.startsWith('*')) return <em key={index}>{part.slice(1, -1)}</em>
+    if (part.startsWith('`')) return <code key={index} className="break-all rounded bg-slate-100 px-1 text-[0.9em] text-slate-800">{part.slice(1, -1)}</code>
+    return part
+  })
 }
 
-export function PitchFeature({ pitch }: { pitch: Pitch }) {
-  const walkthroughHeading = useRef<HTMLHeadingElement>(null)
+const pages = [
+  { id: 'walkthrough', label: 'Walkthrough' },
+  { id: 'technical-specs', label: 'Technical Specs' },
+] as const
+
+export function PitchFeature({ pitch, subpage }: { pitch: Pitch; subpage: string }) {
+  const activePage = subpage === 'technical-specs' ? subpage : 'walkthrough'
+  const creator = pitch.id === 'creator-picks'
 
   return (
     <article className="grid gap-5">
       <Reveal>
-        <section className="overflow-hidden rounded-2xl border border-slate-700 bg-[#151e2d] p-5 text-slate-100 sm:p-7">
-          <h2 className="text-2xl font-bold tracking-tight text-white">Overview &amp; Problem</h2>
-          <p className="mt-3 max-w-3xl leading-relaxed text-slate-200">{pitch.overview}</p>
-          <dl className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            {pitch.metadata.map(({ label, text }) => (
-              <div key={label} className="rounded-lg border border-slate-600 bg-slate-950/40 px-3 py-2">
-                <dt className="font-mono text-xs font-bold text-sky-200">{label}</dt>
-                <dd className="mt-1 text-sm leading-snug text-slate-100">{text}</dd>
-              </div>
+        <header className="overflow-hidden rounded-2xl border border-slate-700 bg-[#151e2d] p-5 text-slate-100 sm:p-7">
+          <ul aria-label="Project tags" className="flex flex-wrap gap-2">
+            {pitch.tags.map((tag) => (
+              <li key={tag} className="rounded-md border border-slate-600 bg-slate-950/40 px-2.5 py-1.5 font-mono text-xs font-bold text-sky-200">{tag}</li>
             ))}
-          </dl>
-          <button
-            type="button"
-            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-md text-sm font-semibold text-sky-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4"
-            onClick={() => {
-              walkthroughHeading.current?.focus({ preventScroll: true })
-              walkthroughHeading.current?.scrollIntoView({ block: 'start' })
-            }}
+          </ul>
+          <p className="mt-4 max-w-3xl leading-relaxed text-slate-200">{pitch.summary}</p>
+        </header>
+      </Reveal>
+      <nav aria-label={`${pitch.title} sections`} className="flex flex-wrap gap-2">
+        {pages.map(({ id, label }) => (
+          <a
+            key={id}
+            href={`#/projects/${pitch.id}/${id}`}
+            aria-current={activePage === id ? 'page' : undefined}
+            className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 font-semibold text-navy hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 aria-[current=page]:border-slate-800 aria-[current=page]:bg-slate-800 aria-[current=page]:text-white"
           >
-            Continue to walkthrough <span aria-hidden="true">↓</span>
-          </button>
-        </section>
-      </Reveal>
-      <Reveal>
-        <section className="rounded-2xl border border-slate-300 bg-white/90 p-5 sm:p-7">
-          <h2 ref={walkthroughHeading} tabIndex={-1} className="scroll-mt-24 text-2xl font-bold tracking-tight text-navy">Solution &amp; UI Walkthrough</h2>
-          <p className="mt-2 text-sm text-muted">{pitch.disclaimer}</p>
-          <div className="mt-4 grid gap-3 md:grid-cols-3">
-            {pitch.figures.map(({ label, src, alt, caption }) => (
-              <figure key={src} className="overflow-hidden rounded-xl border border-slate-300 bg-slate-50">
-                <figcaption className="border-b border-slate-300 bg-slate-100 px-3 py-2 font-mono text-xs font-bold text-navy">{label}</figcaption>
-                <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open full image: ${label}`} className="group relative grid aspect-[16/10] place-items-center bg-slate-200/65 p-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-700">
-                  <img src={src} alt={alt} loading="lazy" className="h-full min-h-0 w-full object-contain" />
-                  <span aria-hidden="true" className="absolute bottom-2 right-2 rounded-md bg-slate-950 px-2 py-1 text-xs font-bold text-white group-hover:bg-sky-800">↗</span>
-                </a>
-                <p className="px-3 py-2.5 text-sm leading-relaxed text-ink">{caption}</p>
-              </figure>
-            ))}
-          </div>
-        </section>
-      </Reveal>
-      <div className="grid items-start gap-5 lg:grid-cols-2">
-        <Reveal>
-          <section className="overflow-hidden rounded-2xl border border-slate-300 bg-white/90">
-            <h2 className="px-4 py-4 text-xl font-bold tracking-tight text-navy">Product &amp; Technical Specs</h2>
-            <SpecTable label="Requirement" rows={pitch.specs} />
+            {label}
+          </a>
+        ))}
+      </nav>
+      {activePage === 'walkthrough' ? (
+        <>
+          <section className="rounded-2xl border border-slate-300 bg-white/90 p-5 sm:p-7">
+            <h2 className="text-2xl font-bold tracking-tight text-navy">Overview &amp; Problem</h2>
+            <p className="mt-3 max-w-3xl leading-relaxed text-ink">{formatCopy(pitch.overview)}</p>
+            {pitch.problems && (
+              <ul className="mt-4 grid gap-3 md:grid-cols-3">
+                {pitch.problems.map(({ label, text }) => (
+                  <li key={label} className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm leading-relaxed text-ink">
+                    <strong className="mb-1 block text-navy">{label}</strong>{text}
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
-        </Reveal>
-        <Reveal>
-          <section className="overflow-hidden rounded-2xl border border-slate-300 bg-white/90">
-            <h2 className="px-4 pt-4 text-xl font-bold tracking-tight text-navy">Validation &amp; Success Metrics</h2>
-            <p className="px-4 pb-4 pt-2 text-sm leading-relaxed text-ink">{pitch.validation}</p>
-            <SpecTable label="Metric" rows={pitch.metrics} />
+          <section className="rounded-2xl border border-slate-300 bg-white/90 p-5 sm:p-7">
+            <h2 className="text-2xl font-bold tracking-tight text-navy">{pitch.walkthroughTitle}</h2>
+            <ol className="mt-4 grid gap-4">
+              {pitch.figures.map(({ label, src, alt, caption }, index) => (
+                <li key={src} className="grid gap-3 rounded-xl border border-slate-300 bg-slate-50 p-4 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-5">
+                  <div>
+                    <h3 className="text-xl font-bold leading-snug text-navy sm:text-2xl"><span className="mr-2 font-mono text-base text-sky-800">{String(index + 1).padStart(2, '0')}</span>{label}</h3>
+                    <p className="mt-3 text-base leading-relaxed text-ink sm:text-lg">{formatCopy(caption)}</p>
+                  </div>
+                  <figure className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white">
+                    {creator ? (
+                      <div className="overflow-hidden">
+                        <img src={src} alt={alt} loading="lazy" className="block w-full -mt-[5.4%]" />
+                      </div>
+                    ) : (
+                      <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open full image: ${label}`} className="block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-700">
+                        <img src={src} alt={alt} loading="lazy" className="block w-full" />
+                      </a>
+                    )}
+                    <figcaption className="border-t border-slate-200 bg-slate-100 px-4 py-3 text-base font-semibold leading-snug text-navy"><span className="mr-2 font-mono text-sm font-bold text-sky-900">Figure {index + 1}</span>{alt}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ol>
           </section>
-        </Reveal>
-      </div>
+        </>
+      ) : (
+        <>
+          <section className="overflow-hidden rounded-2xl border border-slate-300 bg-white/90">
+            <h2 className="px-5 py-4 text-2xl font-bold tracking-tight text-navy">{pitch.specsTitle}</h2>
+            <dl className="divide-y divide-slate-200 border-t border-slate-200">
+              {pitch.specs.map(({ id, label, text }) => (
+                <div key={id} className="grid gap-2 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-5">
+                  <dt className="font-bold text-navy"><span className="mb-1 block font-mono text-xs text-sky-800">{id}</span>{label}</dt>
+                  <dd className="text-sm leading-relaxed text-ink">{formatCopy(text)}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+          <section className="rounded-2xl border border-slate-300 bg-white/90 p-5 sm:p-7">
+            <h2 className="text-2xl font-bold tracking-tight text-navy">{pitch.metricsTitle}</h2>
+            <dl className="mt-3 divide-y divide-slate-200">
+              {pitch.metrics.map(({ label, text }) => (
+                <div key={label} className="py-3">
+                  <dt className="font-bold text-navy">{label}</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-ink">{formatCopy(text)}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </>
+      )}
     </article>
   )
 }
