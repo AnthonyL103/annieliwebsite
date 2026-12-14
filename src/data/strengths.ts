@@ -1,3 +1,5 @@
+import type { SkillGroup } from './types'
+
 export const capabilities = [
   {
     title: 'Product Discovery, Strategy & Experimentation',
@@ -39,3 +41,52 @@ export const strengths = [
     copy: 'I pair quantitative signals (metrics, retention, usability benchmarks) with human context so products feel both smart and intuitive.',
   },
 ] as const
+
+export const skills: readonly SkillGroup[] = [
+  {
+    group: 'Technical',
+    accent: 'palm',
+    items: ['HTML', 'CSS', 'JavaScript', 'Python', 'Figma Make', 'Mobile app design', 'Interactive prototyping', 'AI-assisted development', 'Debugging and prototype testing'],
+  },
+  {
+    group: 'Product and Business',
+    accent: 'sea',
+    items: ['Business development', 'Business strategy', 'Product pitching', 'Workflow design', 'Feature prioritization', 'Usability test planning'],
+  },
+  {
+    group: 'Research',
+    accent: 'navy',
+    items: [
+      'Data analysis and interpretation',
+      'Drawing evidence-based conclusions',
+      'Scientific writing',
+      'Hypothesis testing and experimental design',
+      'AI-assisted research and synthesis',
+      'Case study development',
+      'Evidence-based iteration',
+    ],
+  },
+  {
+    group: 'Creative',
+    accent: 'coral',
+    items: [
+      'Social media marketing',
+      'Content strategy and planning',
+      'Content creation',
+      'Short-form video production and editing',
+      'Graphic design',
+      'Audience analysis and engagement',
+      'Event promotion',
+    ],
+  },
+  {
+    group: 'Healthcare Operations',
+    accent: 'gold',
+    items: ['Tebra EHR', 'Patient communication', 'Scheduling', 'Specimen collection and submission', 'Lab follow-up', 'Patient intake and vitals', 'Billing'],
+  },
+  {
+    group: 'Leadership',
+    accent: 'sea',
+    items: ['Team management', 'Event coordination', 'Communications coordination', 'Health education', 'Volunteer recruitment'],
+  },
+]
