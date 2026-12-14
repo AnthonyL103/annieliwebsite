@@ -9,13 +9,16 @@ export type StoryBeat = { readonly label: string; readonly text: string }
 export type Pitch = {
   readonly id: string
   readonly title: string
-  readonly metadata: readonly StoryBeat[]
+  readonly tags: readonly string[]
+  readonly summary: string
   readonly overview: string
+  readonly problems?: readonly StoryBeat[]
+  readonly walkthroughTitle: string
   readonly figures: readonly (Figure & { readonly label: string })[]
-  readonly specs: readonly (readonly [string, string])[]
-  readonly validation: string
-  readonly metrics: readonly (readonly [string, string])[]
-  readonly disclaimer: string
+  readonly specsTitle: string
+  readonly specs: readonly (StoryBeat & { readonly id: string })[]
+  readonly metricsTitle: string
+  readonly metrics: readonly StoryBeat[]
 }
 
 export type WorkRole = {

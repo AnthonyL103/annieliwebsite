@@ -640,3 +640,15 @@ html.lenis, html.lenis body { height: auto; }
     radial-gradient(circle, #41645430 1px, transparent 1.4px);
   background-size: 100% 100%, 16px 16px;
 }
+
+.technical-project-action {
+  color: #101d2a;
+  border-color: var(--project-accent);
+  background: linear-gradient(115deg, #f0f7fc 0%, var(--project-accent) 74%);
+  transition: box-shadow 180ms ease;
+}
+
+.technical-project-action:hover,
+.technical-project-action:focus-visible {
+  box-shadow: 0 0 18px var(--project-glow);
+}

@@ -12,8 +12,8 @@ const caseStudySections = [
   ['introduction', 'Introduction'],
   ['workflow', 'Workflow'],
   ['figma', 'Figma Mobile Design'],
-  ['testing', 'User Reviews & Testing'],
   ['roadmap', 'Roadmap'],
+  ['testing', 'User Reviews & Testing'],
 ] as const
 
 function WorkflowCopy({ blocks }: { blocks: readonly (string | readonly string[])[] }) {
