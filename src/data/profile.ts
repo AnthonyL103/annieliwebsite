@@ -9,7 +9,6 @@ export const profile = {
   status: 'In progress',
   email: 'annie_li02@icloud.com',
   schoolEmail: 'annieli@ucsb.edu',
-  phone: '425-647-0183',
   tagline: 'Student. Operator. Creator. Connector.',
   blurb:
     'A Biological Sciences student at UC Santa Barbara with real healthcare operations experience, a creator’s eye, and a habit of turning everyday frustrations into practical product ideas.',
